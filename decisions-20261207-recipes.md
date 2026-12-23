@@ -1,0 +1,284 @@
+# Recipes and the editor
+
+Source: the features "Small whole-app fixes", "Editor top row: Import beside the title", "Editor: step spacing, Delete in the top row, ingredient synonyms", "My recipes and Find recipes", "Prep-ahead view", "Bug list 2026-12-17", "Recipe size budget", "Dutch ingredients from the seed gap research, and the paprika import" and "Maintenance pass 2026-12-22 evening", and the project notes of 2026-12-09 (record 24), 2026-12-07 to 2026-12-22. Only Roel's decisions are here, and the answers the autopilot took for Roel.
+
+## 1. Do recipes wait for login?
+
+**Decision:** build recipes now, closed until login exists (Roel, 2026-12-07). Login went live on 2026-12-10.
+
+**Alternatives**
+- **Go on, closed until login (chosen):** recipes get authors from a minimal user list; on rsipe.com every recipe call says "not allowed" and the app says sign-in is coming. Family cannot use recipes until login ships.
+- Wait for login: this feature stops until login is built. Slower.
+- Go on, no users yet: no authors or drafts, everyone edits everything. Login would later add authors, drafts and edit rights: more rework.
+
+**Why:** the biggest feature can start while login is designed. **Undo:** not applicable, login is live.
+
+## 2. What does the first recipe release cover?
+
+**Decision:** recipe types, sources and scaling too (Roel, 2026-12-07).
+
+**Alternatives**
+- **Types, sources and scaling (chosen):** also a servings stepper that scales amounts, except lines marked "don't scale". The biggest first release.
+- Recipe types only (the recommended option): nine types (breakfast, lunch, dinner, side, dessert, baking, snack, drink, basics) as checkboxes. Sources and scaling come later.
+- None, only this row: types come in their own small release right after.
+- Types and sources: also the source (own, copied, website or product, with name, brand and link) as a badge. Box photos stay out; scaling comes later.
+
+**Why:** Roel chose the widest option. **Undo:** each part is separate on screen; removing stored data later needs a migration.
+
+## 3. How much of the ingredient catalogue is filled in from day one?
+
+**Decision:** all columns plus a starting list of about 200 ingredients (Roel, 2026-12-07). Roel checks the allergen labels after the merge; they do not hold the release.
+
+**Alternatives**
+- **All columns plus a starting list (chosen):** about 200 common ingredients with names, diet, allergens, section and staple, drafted from public sources (ah.nl, plus.nl, EU allergen law). 25 doubtful rows are listed for Roel, who must check the food-safety labels.
+- All columns, names only (the recommended option): the rest stays "unknown" until later. Small release, but no labels for a long time.
+- Labels asked when adding: a new ingredient asks for diet and allergens at once. Complete data, but entering a recipe takes longer.
+
+**Why:** the labels (diet, the 14 EU allergens, section, staple) are the costly part to add later. **Undo:** cheap; a later list change never overwrites a label someone changed.
+
+## 4. What is the start screen, and does the design fit?
+
+**Decision:** the mockup looks fine (Roel, 2026-12-07). The recipe list is the start screen, newest first, and "About this version" moves behind a link at the bottom.
+
+**Alternatives**
+- **Looks fine (chosen):** the build follows the mockup.
+- Change it first: Roel says what should change (for example A to Z) and the design waits for a second mockup. Slower.
+
+**Why:** Roel judged the mockup fine as drawn. **Undo:** screen layout only.
+
+**Replaced by** [record 7](#7-where-does-about-this-version-go) (2026-12-11): "About this version" moves from the start screen to the bottom of the account page.
+
+**Replaced by** [record 11](#11-what-does-the-start-screen-list-and-where-are-the-recipes-of-other-members) (2026-12-14): the start screen lists only the member's own recipes and pins.
+
+## 5. How are recipe types shown on the editor page?
+
+**Decision:** toggle buttons by how common they are (Roel's wish, 2026-12-07; alternatives from the note): Dinner, Lunch, Breakfast first, then a "..." button that shows the rest on a second line (shown by itself when the recipe already has one). The list and recipe page use the same order.
+
+**Alternatives**
+- **Toggle buttons, common types first (chosen).**
+- **Checkboxes, all shown:** the design's first plan, all 9 types as checkboxes on editor page 1.
+
+**Why:** Roel wanted the common types first. The order of the rest (Dessert, Baking, Side, Snack, Basics, Drink) is open for Roel. **Undo:** screen layout only.
+
+**Replaced by** [record 8 of Search and filters](decisions-20261208-search-and-filters#8-does-the-type-row-also-fill-one-line-in-the-recipe-editor) (2026-12-12): the editor shows as many types as fit on one line, then "…".
+
+## 6. How does an author move a step?
+
+**Decision:** an up button above each step number and a down button below it (Roel, 2026-12-07; alternatives from the note). Moving the last prep step down makes it the first cook step, and back. Roel called both options below fine: "Either is fine."
+
+**Alternatives**
+- **Up and down buttons by the step number (chosen).**
+- **A reorder mode with dragging:** a reorder button turns on dragging the steps.
+
+**Why:** Roel wanted steps "very easy to reorder". **Undo:** screen only.
+
+## 7. Where does "About this version" go?
+
+**Decision:** off the start screen, to the very bottom of the account page, under "Delete my account" (Roel, 2026-12-11, place picked 2026-12-12, from the autopilot question).
+
+**Alternatives**
+- **Very bottom of the account page (chosen):** the same small centred link as before. Matches "bottom of the profile section" and stays out of the way.
+- A card with an arrow after "Food rules" and "People and invites": easier to find, but above signing out and "Your variations".
+- A link under the name, email and role: part of the top of the page.
+- Stay on the start screen, as built: takes space on the busiest screen.
+
+**Why:** Roel wants it off the start screen. **Undo:** easy.
+
+**Replaces** [record 4](#4-what-is-the-start-screen-and-does-the-design-fit).
+
+## 8. Does page 1 still explain that Next saves a draft?
+
+**Decision:** Next still saves a new recipe as a draft; the note under the button, "Next saves the recipe as a draft. Only you see a draft.", goes (Roel, 2026-12-11, from his bug row; the options are the wish and the app as built).
+
+**Alternatives**
+- **Remove the note (chosen):** less text on the page. The draft is still saved and still seen only by its author.
+- Keep the note (as built): it tells a new cook what Next does.
+
+**Why:** Roel's choice; less text on the page. **Undo:** cheap, the app only.
+
+## 9. Does a signed-out person still see a link to "About this version"?
+
+**Decision:** no link; the page still opens at its address, `/app/about` (Roel, 2026-12-12, from the autopilot question).
+
+**Alternatives**
+- **No link (chosen):** signed out, the start screen is the sign-in form and shows only the form. The address still works, for example to check the version after a deploy.
+- Keep the link under the sign-in form while signed out: easy to find before signing in, but the sign-in form is then no longer the only thing on the start screen.
+
+**Why:** Roel wants "About this version" off the start screen. **Undo:** easy.
+
+## 10. How much space goes under an add button that a heading or a field follows?
+
+**Decision:** 24 px (1.5 rem) everywhere in the editor (Roel, 2026-12-13, from the autopilot question and his bug row of 13 Dec). On page 3 the buttons touched what followed them (0 px); page 2 already had 24 px.
+
+**Alternatives**
+- **24 px (chosen, recommended):** the same as page 2's "Variations" today, so only page 3 changes.
+- 32 px: more air, but page 2 grows too.
+
+**Why:** one value the editor already uses. **Undo:** cheap, the app only.
+
+## 11. What does the start screen list, and where are the recipes of other members?
+
+**Decision:** the start screen shows only the member's own and pinned recipes; other members' recipes are on the Find page, behind a button under the list (Roel, 2026-12-14; alternatives for the pins from the design question).
+
+**Alternatives**
+- **Own recipes plus a Pinned row that can also hold others' recipes (chosen).**
+- **Only own pins on home:** pinning another member's recipe means little.
+- **Pins only on Find:** home has no Pinned row; Find has one.
+- For the list itself: no other options were weighed.
+
+**Why:** the start screen is for the member's own cooking. **Undo:** easy: the app and one API value (`by=home`).
+
+**Replaces** [record 4](#4-what-is-the-start-screen-and-does-the-design-fit).
+
+**Replaced by** [record 1 of Groups](decisions-20261214-groups#1-where-do-the-recipes-of-the-people-in-my-groups-show) (2026-12-14), in part: the start screen also lists the recipes of the member's groups.
+
+## 12. Is the "Find recipes" button filled or outlined?
+
+**Decision:** filled, as in the mockup (Roel, 2026-12-14, from a question with images of both). Source: the feature "My recipes and Find recipes".
+
+**Alternatives**
+- **Filled, as in the mockup (chosen):** a full-width primary button with a search icon under the list.
+- Outlined, so "New" stays the one main action.
+
+**Why:** Roel's pick from the mockup he liked. **Undo:** easy: one CSS class.
+
+## 13. How does a step count as side work in the "Prep ahead" view?
+
+**Decision:** the author's Prep list first, else a Dutch and English word list (Roel, 2026-12-15, from the autopilot question). Source: the feature "Prep-ahead view".
+
+**Alternatives**
+- **Author's list first, else words (chosen):** a recipe with a Prep list shows it. Any other recipe gets the steps the words find, skipping steps that also cook, with the line "Picked by words in the steps." No database or editor change.
+- Words on every recipe: the same everywhere, but it can disagree with the author's list.
+- Author marks only, also in the one-list editor: no guessing, but imported and older recipes show nothing until someone edits them.
+
+**Why:** it works on any recipe with no data change, and the author's list wins where there is one. **Undo:** easy: client code only.
+
+## 14. Where does the "Prep ahead" view live?
+
+**Decision:** a "Prep ahead" tab beside "All steps" above the steps of the recipe page (Roel, 2026-12-15, from the autopilot question). Source: the feature "Prep-ahead view".
+
+**Alternatives**
+- **Recipe page tab (chosen):** shows only when a step counts as prep; print stays the full recipe.
+- A cooking mode screen before the ingredients: fits the cooking flow, but needs a new screen kind in `CookingPage`.
+- Both: more to build and test; size S grows to about M.
+- The tab plus a prep-only print: a second print layout to keep right.
+
+**Why:** it reuses the loaded recipe, servings and timers, needs no new route or call, and works offline. **Undo:** easy.
+
+## 15. Does the "Prep ahead" build wait for the big file splits?
+
+**Decision:** no, build now (Roel, 2026-12-15, from the autopilot question). Source: the feature "Prep-ahead view".
+
+**Alternatives**
+- **Go on now (chosen):** the tabs are a new component and `RecipePage` changes only at the steps section. The splits plan moves other parts of the page.
+- Wait for the splits: no overlap, but the feature waits behind a held PR for days.
+
+**Why:** the splits are held for four other PRs and do not move the steps area. **Undo:** a later splits conflict is small.
+
+## 16. In which order are the Source options?
+
+**Decision:** My own recipe, From a product (a box or pack), From a website (Roel, 2026-12-17, from a note line).
+
+**Alternatives**
+- **New order (chosen):** My own recipe, From a product, From a website.
+- No other options were weighed. Before: My own recipe, From a website, From a product.
+
+**Why:** Roel's wish. **Undo:** one line (`Kinds` in `EditBasics.razor`); the stored values do not change.
+
+## 17. How does a recipe stay under the 1 MiB request limit?
+
+**Decision:** the limit stays; the app enforces one size budget for the whole recipe, counted the way the JSON is sent, in the editor and on the server (Roel, 2026-12-10, from a note line; alternatives from Roel, 2026-12-18).
+
+**Alternatives**
+- **One budget for the whole recipe (chosen):** more room for the description when there are fewer ingredients, a clear message before the save, and never a bare 413 for a valid recipe.
+- **Raise the limit:** a bigger request limit in the app and Apache. More room, but a bigger body is easier to abuse.
+- **Limits per field only:** each field has its own maximum. Simple, but many long fields can still go over the total.
+
+**Why:** keep the body limit small and give a clear message instead of a failed save. **Undo:** remove the rule; small.
+
+## 18. How big may one recipe save be?
+
+**Decision:** 1,000,000 bytes (Roel, 2026-12-18, from the autopilot question).
+
+**Alternatives**
+- **1,000,000 bytes (chosen):** about 95% of 1,048,576, a margin of 48,576 bytes. Round and easy to explain.
+- 900 KiB (921,600 bytes): more margin, less room.
+- 1,040,000 bytes: most room, a margin of 8,576 bytes.
+
+**Why:** the editor and the server use the same count, so the margin only guards against fields added later. **Undo:** change one constant (`RecipeRules.BodyMax`).
+
+## 19. Does the editor show how much room is left?
+
+**Decision:** no, only the message when Save, Next or Publish is pressed over the budget (Roel, 2026-12-18, from the autopilot question).
+
+**Alternatives**
+- **Only the message (chosen):** nothing to read or build until a recipe is too long.
+- Only when near: a "Room left: 18%" line from 75% used.
+- Always: "Room used: 1%" on every editor page.
+
+**Why:** real recipes use about 1% of the budget, so a line would rarely matter. **Undo:** add the line later; small.
+
+## 20. Do the description and step limits go up from 2000 characters?
+
+**Decision:** no, they stay at 2000 (Roel, 2026-12-18, from the autopilot question).
+
+**Alternatives**
+- **Keep 2000 (chosen):** no migration; the budget guards the total.
+- Raise to 5000: a migration that rebuilds the steps tables in SQLite, longer translations, walls of text in cooking mode.
+- Only the budget, with no limit of its own per field.
+
+**Why:** real recipes fit, and a recipe without variations stays under the budget at every limit. **Undo:** a migration and new constants.
+
+## 21. Does the editor's ingredient field find by search words too?
+
+**Decision:** yes, after every name match (taken for Roel by the autopilot under auto mode, 2026-12-22, from the autopilot question).
+
+**Alternatives**
+- **Yes, in this work (chosen, recommended):** typing "zucchini" offers courgette, so fewer doubles without allergen labels.
+- Later, as its own work: the new search words would help the import only.
+- No: the field finds by name only.
+
+**Why:** a new ingredient typed beside an existing one has no labels. **Undo:** code only.
+
+## 22. Which rows of the research on missing ingredients are applied?
+
+**Decision:** every row advised "do it" or "unsure", and none advised "skip" (Roel, 2026-12-22, from a note line).
+
+**Alternatives**
+- **Do-it and unsure (chosen):** 265 new ingredients and longer search words.
+- No other options were weighed.
+
+**Why:** Roel's wish after reading the research list. **Undo:** the admin removes an ingredient.
+
+## 23. What label does a food get when no source confirms it?
+
+**Decision:** never one that shows it as safe: it is left unlabelled or labelled on the cautious side (Roel, 2026-12-22, from a note line).
+
+**Alternatives**
+- **Cautious (chosen):** a warning too many is possible, a missing one is not.
+- No other options were weighed: Roel's wish.
+
+**Why:** people read the labels to avoid food. New rows are labelled cautiously, because an unlabelled one is hidden from the picker and the import. **Undo:** a new seed file.
+
+## 24. What was wrong with the ingredient list that Roel checked?
+
+**Decision:** nothing in the data. Roel meant the middle field of the check list, not the aisle column. The list stays; only the wording of the check list changed (Roel, 2026-12-09).
+
+**Alternatives**
+- **The check list's middle field (chosen):** "Allergens" in "chorizo, allergens, ..." had been read as a group. Clearer wording, so the allergen check can be done again.
+- The aisle column: chorizo moves to meat; every row's aisle is checked against a web shop and fixed in a new migration. More work; the 14 aisles stay.
+- The allergen values: keep only what the plain product always contains, in a new migration. Brand-specific allergens (soy and milk in chorizo, sesame in the bun) would go.
+- A food-type column: a separate group per ingredient next to the aisle. It needs its own design, so the row goes to the ideas inbox.
+
+**Why:** it was a misreading, so it needs no code. **Undo:** easy.
+
+## 25. Which ingredient does the word "custard" find?
+
+**Decision:** none: it is no longer a search word of custard powder (Roel, 2026-12-22, from the autopilot question).
+
+**Alternatives**
+- **Nothing (chosen, recommended):** an import line "custard" becomes a new unlabelled ingredient, never shown as safe. "custard powder" still matches.
+- Vanilla custard: the line gets vegetarian and milk, but an English custard with egg would not show the egg.
+- Design it first: the wrong label stays until then.
+
+**Why:** "200 ml custard", a milk sauce, imported as custard powder: vegan, no allergens. **Undo:** a new migration.

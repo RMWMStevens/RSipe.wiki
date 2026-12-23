@@ -1,0 +1,308 @@
+# Groups
+
+Source: the features "Group creation", "Group privacy for food rules", "Who's eating", "Bug list 2026-12-17 (c)", "Bug list 2026-12-18", "Group invitations: show and notify" and "Accessibility fixes", 2026-12-14 to 2026-12-22. Only Roel's decisions are here.
+
+## 1. Where do the recipes of the people in my groups show?
+
+**Decision:** on the start screen: it shows my own recipes, the ones I pinned and the published recipes of people who share a group with me, and Find shows everyone else (Roel, 2026-12-14, from the autopilot question).
+
+**Alternatives**
+- **The start screen adds my groups (chosen):** one rule on the server and no setting. It drops the plan's "remembered start view".
+- A "My groups / Everyone" scope on the Find page, remembered per account (the recommended option).
+- "My groups" as a filter value that lasts one session.
+- No change to the lists now.
+
+**Why:** Roel's pick. **Undo:** easy, one server rule.
+
+**Replaces** [record 11 of Recipes and the editor](decisions-20261207-recipes#11-what-does-the-start-screen-list-and-where-are-the-recipes-of-other-members) in part: the start screen lists more than the member's own and pinned recipes.
+
+## 2. Who makes and changes a group?
+
+**Decision:** any member makes a group and adds other members at once; every member of a group may rename it, add and remove people and delete it; anyone may leave (Roel, 2026-12-14, from the autopilot question).
+
+**Alternatives**
+- **Any member (chosen, recommended):** no accept step. A person can be added without asking, and can leave at once.
+- Only the admin: the admin sets up every group.
+- Invite and accept: a person joins after they accept. Needs a new state and new screens.
+
+**Why:** a small circle of people who trust each other. **Undo:** medium: an accept step is new code and data.
+
+**Replaced by** [record 8](#8-does-a-person-approve-being-added-to-a-group) (2026-12-14): adding a person makes an invite, and they join when they accept.
+
+## 3. How are people added to a group?
+
+**Decision:** from a list of names: every member sees the display name of every active member, never an email address (Roel, 2026-12-14, from the autopilot question).
+
+**Alternatives**
+- **Pick from the names (chosen, recommended):** a searchable list on the group page, easy on a phone. All members see all names.
+- Type their email address: names stay private, but it needs the exact address, and a try shows whether an address has an account.
+
+**Why:** quick on a phone. **Undo:** easy: the names call goes.
+
+## 4. Do offline copies include the recipes of my groups?
+
+**Decision:** yes: the copies kept on the device follow the start screen, with both photo sizes (Roel, 2026-12-14, from the autopilot question). The offline copies are built in a later change.
+
+**Alternatives**
+- **Follow the start screen (chosen, recommended):** the group's recipes and photos work without a connection, as the member's own do.
+- The group's recipes as text only: less on the device, no photos offline.
+- Own and pinned recipes only: the group's recipes need a connection.
+
+**Why:** what the start screen shows works offline. **Undo:** easy: one rule of the sync.
+
+**Replaces** [record 2 of Offline recipes](decisions-20261214-offline-recipes#2-which-recipes-does-the-device-keep) in part.
+
+## 5. What are a group's food rules?
+
+**Decision:** the rules of every member of the group, plus extra rules set on the group for people who don't use the app; a warning names the group, never the member (Roel, 2026-12-14, from the autopilot question).
+
+**Alternatives**
+- **Members' rules plus extra rules (chosen, recommended):** covers people without the app and copies no rules. It needs a table for the extra rules and a merge.
+- One hand-made list on the group: members' rules are not used, so it goes stale and is typed twice.
+- Members' rules only: nothing for a guest who has no account.
+
+**Why:** the group's checks follow what its members avoid. **Undo:** medium: a table and the merge.
+
+**Replaces** [record 5 of Food rules](decisions-20261210-food-rules#5-are-food-rules-per-member-or-per-group).
+
+**Replaced by** [record 9](#9-whose-rule-does-a-warning-name-in-an-accepted-group) (2026-12-14), in part: a warning names the person.
+
+## 6. Which rules do the checks use?
+
+**Decision:** the member's own rules plus those of their default group; with no default group the checks are as before (Roel, 2026-12-14, from the autopilot question).
+
+**Alternatives**
+- **Mine plus my default group (chosen, recommended):** one group to check against, picked once on the groups page. A member in several groups switches the default.
+- Mine plus every group I am in: no pick, but a member in many groups gets the strictest rules of all of them.
+- Only mine until a "Who's eating" choice exists: nothing to build now, groups change no check.
+
+**Why:** a clear set of rules and one pick. **Undo:** easy: the part of the checks that reads the default group.
+
+## 7. Can a member stop sharing their food rules with their groups?
+
+**Decision:** yes: a switch on the food rules page, on by default (Roel, 2026-12-14, from a note line).
+
+**Alternatives**
+- **A switch, on by default (chosen):** the member decides who reads their health data. On keeps a group's checks safe.
+- A switch that is off by default: private, but a group's checks miss rules until each member turns it on.
+- No switch: simple, but a member cannot keep their rules from a group.
+
+**Why:** a person decides who reads their food rules; on by default so checks stay safe. **Undo:** easy: one column and the switch.
+
+## 8. Does a person approve being added to a group?
+
+**Decision:** yes: adding a person makes an invite, and they join when they accept (Roel, 2026-12-14, from a note line).
+
+**Alternatives**
+- **Invite and accept (chosen):** an invited person counts for nothing and sees only the group name and who accepted.
+- A join request: the person asks, a member approves. More steps for the same result.
+- No approval (as before): anyone can add anyone and read their rules.
+
+**Why:** a person added without asking would share their rules with strangers. **Undo:** medium: a column and two calls.
+
+**Replaces** [record 2](#2-who-makes-and-changes-a-group).
+
+## 9. Whose rule does a warning name in an accepted group?
+
+**Decision:** the person's: "milk: Anna", "Ben's diet" (Roel, 2026-12-14, from a note line: "Otherwise just go public as it helps").
+
+**Alternatives**
+- **Name the person (chosen):** the cook knows who cannot eat what. Only in groups both accepted.
+- One unnamed group result (as before): in a small group the reader can guess whose rule it is anyway.
+
+**Why:** knowing who cannot eat what helps the cook. **Undo:** easy: the warning text.
+
+**Replaces** [record 5](#5-what-are-a-groups-food-rules) in part.
+
+## 10. How does an invited person count in the checks?
+
+**Decision:** not at all: the warnings say "Not checked: Ben has not accepted the invite yet" (Roel, 2026-12-14, from the autopilot question).
+
+**Alternatives**
+- **Not counted, the gap shown (chosen, recommended):** nothing of an invited person reaches anyone.
+- Counted in an unnamed group result: in a small group it still shows whose rule it is.
+- Counted unnamed only with 2 or more other sharing members: more code, a weaker promise.
+
+**Why:** the rules reach the phone as a list, so an unnamed result can leak. **Undo:** easy: one condition in `GroupRuleSource`.
+
+## 11. Does the group page show each member's rules?
+
+**Decision:** yes: each other accepted, sharing member with their rules (Roel, 2026-12-14, from the autopilot question).
+
+**Alternatives**
+- **Per person (chosen, recommended):** who cannot eat what at a glance. Each member sees what the others see of them.
+- Warnings only: nothing new on the page, the rules show only on a recipe.
+
+**Why:** the cook plans a meal for the whole group. **Undo:** easy: one block on the page.
+
+## 12. Is a member who does not share named in the checks?
+
+**Decision:** yes, as a gap: "Not checked: Cleo does not share their food rules" (Roel, 2026-12-14, from the autopilot question).
+
+**Alternatives**
+- **The name as a gap (chosen, recommended):** the cook knows whom to ask.
+- Only a count: less said, but the cook cannot ask anyone.
+- Nothing: a silent under-warning for a recipe with that member's allergen.
+
+**Why:** a missing check must not look like a safe recipe. **Undo:** easy: the text.
+
+## 13. How is who's eating picked?
+
+**Decision:** a group or people, picked on the start screen; every check follows it (Roel, 2026-12-15, from the autopilot question).
+
+**Alternatives**
+- **A group or people, on the start screen (chosen, recommended):** one pick the whole app follows, kept on the device, starting on the default group.
+- Groups only: a new group for each set of people.
+- The pick drives only "Suggested" and the "Fits" filter: a recipe page could warn for other people than the list did.
+
+**Why:** one pick that the whole app follows. **Undo:** easy.
+
+## 14. Is who's eating built before or after swaps?
+
+**Decision:** after: it waits for the swaps change, which changes what "fits" (Roel, 2026-12-15, from the autopilot question).
+
+**Alternatives**
+- **Wait for swaps (chosen, recommended):** suggestions count "fits with swaps" from the start, with no clash in the rule code.
+- Go on without it: sooner, then reworked.
+
+**Why:** suggestions should know what a swap solves. **Undo:** nothing to undo.
+
+## 15. Where is the "Who's eating" button?
+
+**Decision:** a people icon next to "New" on the start screen's title line; the Scan button moves away to make room (Roel, 2026-12-16, from the autopilot question; [record 6 of Barcode scan](decisions-20261215-barcode-scan#6-where-is-the-scan-button)).
+
+**Alternatives**
+- **A people icon next to "New" (chosen):** no extra row; the pick's name is not on screen.
+- A row of its own under the title line, with the pick's name (recommended): one row more.
+- All buttons on a second line, with the name: the same height.
+
+**Why:** Roel's pick. **Undo:** easy: layout only.
+
+**Replaced by** [record 16 of Navigation and the recipe page top row](decisions-20261210-navigation#16-in-which-order-are-the-start-screens-buttons) (2026-12-17), in part: the button is first of the row, not next to "New".
+
+## 16. Does "Suggested" hide pinned recipes that don't fit?
+
+**Decision:** no: the Pinned row is not changed (Roel, 2026-12-16, from the autopilot question).
+
+**Alternatives**
+- **Keep all pins (chosen, recommended):** pins are the member's own shortcuts; the card still shows its mark.
+- Hide the ones that don't fit.
+
+**Why:** Roel's pick. **Undo:** easy.
+
+## 17. What happens to the pick when the default group changes?
+
+**Decision:** it is cleared, so the checks follow the new default (Roel, 2026-12-16, from the autopilot question).
+
+**Alternatives**
+- **Clear the pick (chosen, recommended):** the newest choice wins.
+- Keep the pick: the default counts only when nothing was picked.
+
+**Why:** without it, a new default seems to do nothing. **Undo:** easy.
+
+## 18. Which icon does the "Who's eating" button show?
+
+**Decision:** two people when the pick is a group, one person when it is only me (Roel, 2026-12-16, from a change request on the pull request).
+
+**Alternatives**
+- **One person or two, by the pick (chosen):** the button shows at a glance whether others are counted.
+- Two people always: one picture for one control; only the badge tells.
+
+**Why:** Roel's pick. **Undo:** easy: the icon only.
+
+## 19. Where does "Name saved." show on the group page?
+
+**Decision:** beside the Save button, on its line (Roel, 2026-12-17, from a note line; alternatives from Roel, 2026-12-18).
+
+**Alternatives**
+- **Beside the button (chosen).**
+- No other options were weighed: Roel's wish. Before: under the button.
+
+**Why:** the result is next to what caused it. **Undo:** easy: markup and one CSS rule.
+
+**Replaced by** [record 20](#20-how-does-a-save-button-show-that-it-saved) (2026-12-18): the button shows the result, and the line is gone.
+
+## 20. How does a Save button show that it saved?
+
+**Decision:** the button shows it: a check mark and "Saved" for a moment, instead of a text line (Roel, 2026-12-18, from the bug list; alternatives from the design question).
+
+**Alternatives**
+- **The button shows the result (chosen):** he likes it better than a text; the check mark and the word keep the meaning off colour alone. It holds for every Save button that showed a line: the group name and extra food rules, the food rules page, the product page's "Save time" (his consistency rule).
+- A text line next to or under the button (as before): "Name saved." beside the name's Save, the other lines under their button.
+
+**Why:** Roel's pick. Screen readers still hear the sentence from a hidden status region. **Undo:** easy: client only.
+
+**Replaces** [record 19](#19-where-does-name-saved-show-on-the-group-page).
+
+## 21. What does the Save button look like after a save?
+
+**Decision:** a green fill on every Save button, filled or outline (Roel, 2026-12-18, from the autopilot question).
+
+**Alternatives**
+- **Green fill on every Save button (chosen, recommended):** the strongest signal. Contrast 10.05:1 in dark, 6.38:1 in light.
+- Green outline on an outline button, green fill on a filled one: calmer, but the outline is a weaker signal.
+
+**Why:** Roel's pick from the mockups: the green fill (1 dark, 2 light) over the green outline on an outline button (3). **Undo:** easy: one CSS rule.
+
+## 22. How long does the Save button show "Saved"?
+
+**Decision:** 2 seconds (Roel, 2026-12-18, from the autopilot question).
+
+**Alternatives**
+- **2 seconds (chosen, recommended):** long enough to read one word, short enough that the button is "Save" again before the next change.
+- 3 seconds: easier to read, slower to clear.
+- Until the next change, with no timer, as the lines were: nothing to clear, but the button stays green.
+
+**Why:** Roel's pick. **Undo:** easy: one constant in `SaveButton`.
+
+## 23. Where does a waiting group invitation show?
+
+**Decision:** a line on the start screen and a number on the account button (Roel, 2026-12-19, from the autopilot question).
+
+**Alternatives**
+- **Line and number (chosen, recommended):** seen where the app opens, and from every page.
+- Line only: smaller, but no sign on the other pages.
+- Number only: smaller still, and two taps more to reach the invitation.
+
+**Why:** Roel's pick. **Undo:** easy: client only. See [Group invitation notices](features-group-invitation-notices#what-a-member-sees).
+
+## 24. What does the start screen's invitation line hold?
+
+**Decision:** one line, "Group invitation · Home", that opens the Groups page (Roel, 2026-12-19, from the autopilot question).
+
+**Alternatives**
+- **One line that opens Groups (chosen):** keeps the start screen small, one tap more.
+- Accept and Decline on the line (recommended): one tap to answer, but a bigger block at the top of the start screen.
+
+**Why:** Roel's pick: the start screen stays small. **Undo:** easy: client only.
+
+## 25. How does a member turn the invitation notifications on?
+
+**Decision:** a box of its own in Settings, off by default, per device (Roel, 2026-12-19, from the autopilot question).
+
+**Alternatives**
+- **Own box, off (chosen, recommended):** clear, and apart from the freezer reminder.
+- Own box, on by itself where the freezer reminder is on: fewer taps, but a permission the member did not ask for.
+- The box, plus an offer on the Groups page.
+
+**Why:** Roel's pick. **Undo:** easy.
+
+## 26. What does the invitation notification say and offer?
+
+**Decision:** "You are invited to Home" with "With Anna and Ben.", and the buttons Accept and Decline in the notification (Roel, 2026-12-19, from the autopilot question).
+
+**Alternatives**
+- **Text C, with buttons (chosen):** the member answers without opening the app. The service worker calls the API, which is more code.
+- Text A, the same text, a tap only (recommended): the least code.
+- Text B, "Anna invited you to Home": needs a new column for who invited.
+
+**Why:** Roel's pick: answer from the notification. **Undo:** medium: the service worker's button code.
+
+## 27. Is the last member asked before they leave a group?
+
+**Decision:** yes, only the last one; anyone else still leaves at once (Roel, 2026-12-22, from a note line: "Fix what the sweep advises").
+
+**Alternatives**
+- No other options were weighed.
+
+**Why:** leaving as the last one deletes the group with its food rules and week plan. **Undo:** easy, client only.

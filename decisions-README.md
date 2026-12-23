@@ -1,0 +1,96 @@
+# Decision records
+
+One page per topic (backups, login, search, ...), one record per question that was settled: the question, what was chosen, the other options, and why. A friend who tests the app can read it and say whether they agree, without reading code.
+
+Each record is short but exact: every number, price, date and name stays, and the prose around them goes. It is at most 1,000 characters, from its heading to its last line. It has:
+
+- **Heading:** the question in plain words, on one line, numbered from 1 on its page, in the order the records were added (a new record goes at the end).
+- **Decision:** one sentence: what was chosen, who chose, the date (no time).
+- **Alternatives:** one bullet per option, the chosen one first and marked "(chosen)": what it is, and its trade-off, in one or two short sentences. When the options were not recorded, one line: "Not recorded, to fill in with Roel." When none were weighed (a wish), one line: "No other options were weighed: Roel's wish."
+- **Why:** one or two sentences, with the source (a note, a doc, a measured value) only when a reader needs it to check.
+- **Undo:** what changing it later costs, in a few words.
+
+A friend who reviews can add a line `Review: {name} agrees / disagrees / comment` under a record. There is no empty review line.
+
+Only decisions the project owner made are recorded: a question he answered, or something he said. The many small choices Claude makes alone stay in the feature's note, so the pages stay short and every record is one he can stand behind. When Claude's choice changes what the app does and he may want to undo it, Claude asks him, and his answer becomes a record.
+
+A record says where its decision comes from: "from the autopilot question" or "from a note line". The Decision line may add where the alternatives come from: "alternatives from Roel, {date}", "the design question" or "the note". The page header names the features whose decisions it holds.
+
+## Pages and links
+
+Files are named `yyyyMMdd-{topic}.md`, after the day of the topic's first decision, so they sort by date. There is one file per topic: never a second file for the same topic. A later decision on the same topic goes into the same page, with its own date in the record. Start a new page only for a new topic, and add it to the table below. This page stays at or under 15,000 bytes.
+
+Link to another record with its number and page title, and the anchor of its heading, as in [record 6 of Navigation and the recipe page top row](decisions-20261210-navigation#6-which-words-go-on-the-back-buttons). On the same page the link is just the anchor. Never write a bare "record 6".
+
+## A record that a later one replaces
+
+Both records get one line at their end, so a reader finds the change from either side:
+
+- The old record: `**Replaced by** {link to the record} ({date}): {what changed}.` For example, the end of the record linked above.
+- The new record: `**Replaces** {link to the record}.` For example, the end of [record 9 of the same page](decisions-20261210-navigation#9-how-does-the-recipe-pages-top-row-fit-the-pin-button).
+- When only part changes, add `, in part` after the date and after the new record's link.
+
+The old record keeps its text. A record that only builds on another has no mark.
+
+## Pages
+
+| Page | Topic |
+|---|---|
+| [20261206-access-and-accounts.md](decisions-20261206-access-and-accounts) | Email-code login, who invites, the mail service, who sees which recipe, read-only share links, the words the share page and the app share, asking again who is signed in |
+| [20261206-delivery-and-ci.md](decisions-20261206-delivery-and-ci) | How a release reaches the server, CI, build minutes, the .NET SDK |
+| [20261206-hosting.md](decisions-20261206-hosting) | Where the app runs, Cloudflare, Apache, the domain, the landing and down page, the socket, what the app's service may see and use, request and release size |
+| [20261207-install-page.md](decisions-20261207-install-page) | The install page and the landing page: what they show, colours, iPad steps, device test, the app's install banner, the landing page's words, list of features and pictures |
+| [20261207-code-standards-and-tests.md](decisions-20261207-code-standards-and-tests) | Code standards, code comments, the tests' database and files |
+| [20261207-language.md](decisions-20261207-language) | Dutch and English, the Settings page, the language of a recipe |
+| [20261207-logging-and-monitoring.md](decisions-20261207-logging-and-monitoring) | Logs, traces, alerts, OpenObserve's ports, share codes in Apache's log |
+| [20261207-recipes.md](decisions-20261207-recipes) | Recipes and ingredients, the editor, the start screen |
+| [20261207-start-speed.md](decisions-20261207-start-speed) | The download budget, partial AOT and its start list, the start animation, keeping Blazor, the start-time check |
+| [20261208-cooking-mode.md](decisions-20261208-cooking-mode) | Cooking mode, full screen and swipe |
+| [20261208-database-backups.md](decisions-20261208-database-backups) | Copy before each migration, nightly copies off the server and their encryption, the database before go-live |
+| [20261208-import-and-units.md](decisions-20261208-import-and-units) | Recipe import, units, British units |
+| [20261215-photo-import.md](decisions-20261215-photo-import) | Photo import, the Import page and its tab order |
+| [20261208-ingredients-in-steps.md](decisions-20261208-ingredients-in-steps) | Ingredient names and amounts in steps, the missing-ingredients list |
+| [20261208-light-mode.md](decisions-20261208-light-mode) | Light and dark theme |
+| [20261208-printing.md](decisions-20261208-printing) | The printed recipe |
+| [20261208-search-and-filters.md](decisions-20261208-search-and-filters) | Search box, filters, search on the device |
+| [20261208-step-timers.md](decisions-20261208-step-timers) | Step timers |
+| [20261209-variations.md](decisions-20261209-variations) | Variations, also those that members contribute |
+| [20261210-food-rules.md](decisions-20261210-food-rules) | Diet and allergen rules, warnings, icons |
+| [20261210-navigation.md](decisions-20261210-navigation) | Back button, page title, top row, More menu, Back after a save or import |
+| [20261210-photos.md](decisions-20261210-photos) | Dish photo and box photo |
+| [20261210-shopping-list.md](decisions-20261210-shopping-list) | The shopping list |
+| [20261211-batches.md](decisions-20261211-batches) | The Start button and batches |
+| [20261213-buttons-and-focus.md](decisions-20261213-buttons-and-focus) | The Delete bin and its question, no text links, the Close and "Keep it" buttons, no dots, buttons off during a call, focus |
+| [20261213-motion.md](decisions-20261213-motion) | Page transitions, closing, the stutter test |
+| [20261213-pins-and-sorting.md](decisions-20261213-pins-and-sorting) | Pins, added recipes, Mine / Others, the title count, sorting, recently used views |
+| [20261214-app-logo.md](decisions-20261214-app-logo) | The logo and app icon |
+| [20261214-app-updates.md](decisions-20261214-app-updates) | A new app version applies by itself: when, how long after a start, what blocks it, what shows while it updates, pull-to-refresh |
+| [20261214-diet-and-allergen-icons.md](decisions-20261214-diet-and-allergen-icons) | The diet and allergen row: where it shows, which diets, the chips |
+| [20261214-big-file-splits.md](decisions-20261214-big-file-splits) | Splitting big files: the order of the work, `app.css`, `RecipeOrchestrator`, the client files |
+| [20261214-docs-and-decision-records.md](decisions-20261214-docs-and-decision-records) | Size limits for docs pages and decision records, the sweep of the project notes |
+| [20261214-groups.md](decisions-20261214-groups) | Groups: their recipes, who changes them, invites, offline copies, food rules, sharing, the default group, who's eating, Save buttons, invitation notices |
+| [20261214-long-press.md](decisions-20261214-long-press) | A long press: only recipe text selects, no tap box, no browser menu; the source link |
+| [20261214-offline-recipes.md](decisions-20261214-offline-recipes) | Offline recipes: what the device keeps, and the photos |
+| [20261214-translations.md](decisions-20261214-translations) | Recipe translations: service and model, when a reader sees it, corrections, what is translated, Flash preview, PR split, unit words, the check and fix call |
+| [20261215-barcode-scan.md](decisions-20261215-barcode-scan) | Barcode scan: what a scan does, the ingredients, the reader on devices without one, the shared cooking time, the allergens of Open Food Facts |
+| [20261215-loading.md](decisions-20261215-loading) | Loading: waiting pages, import wait, ingredient list |
+| [20261215-spam-and-abuse.md](decisions-20261215-spam-and-abuse) | The check on save for links, contact details and invisible characters; insults and food safety |
+| [20261215-swaps.md](decisions-20261215-swaps) | Swaps: who fills them, how they meet variations, Make it and the list mark, no mockup |
+| [20261215-week-plan.md](decisions-20261215-week-plan) | The week plan: who owns a plan, how a day is laid out, the freezer reminder and what it holds, shopping days, the freshness warning, the day cards and picking a day or a recipe |
+| [20261218-admin-ingredients.md](decisions-20261218-admin-ingredients) | The admin's ingredient page: what can change, remove with a replacement, the author's note, former members, food rules, steps |
+| [20261218-nutrition.md](decisions-20261218-nutrition) | Nutrition per recipe: the NEVO table, values, portion, uncounted lines, where it shows, admin's link, weights per piece, folded look, NEVO checks, added foods |
+| [20261218-wide-layout.md](decisions-20261218-wide-layout) | Wide layout: which screens and window sizes, foldables, the top bar and its width, the tablet check, admin pages, banners, the column of the app pages |
+| [20261220-photo-import-jobs.md](decisions-20261220-photo-import-jobs) | Photo import in the background: the wait, up to 3 photos, the Home cards, the job table, no stop, how long a job stays, the push |
+| [20261221-offline-use.md](decisions-20261221-offline-use) | Offline use: adding and editing, the notice and icon, drafts, conflicts, device-first saves, kept photos, the 30 s call timeout |
+| [20261222-app-style.md](decisions-20261222-app-style) | Looks, accent, text size, buttons, pull, audit points, the shared recipe page, which places turn blue, the colour of the name "RSipe" |
+| [20261222-ci-runs.md](decisions-20261222-ci-runs) | What a CI run checks, the deploy runner |
+| [20261222-copy-a-recipe.md](decisions-20261222-copy-a-recipe) | Copying another member's recipe: which recipes, the variations, the photo, the "Based on" line |
+| [20261222-join-requests.md](decisions-20261222-join-requests) | Join requests: where the form stands, the check question on it, the list email, the admin's switch, how long a request is kept, the notification's words |
+| [20261222-main-navigation.md](decisions-20261222-main-navigation) | Bottom or top bar |
+| [20261222-personal-notes.md](decisions-20261222-personal-notes) | Personal notes on recipes: who reads them, one note, where they show, offline, deletion |
+| [20261222-public-repository.md](decisions-20261222-public-repository) | Why the repo is public, its licence, its history, the server details left out, what protects `main` |
+| [20261222-recipe-history.md](decisions-20261222-recipe-history) | Older versions of a recipe: when one is kept, how many, where History is, restoring |
+| [20261222-seasons.md](decisions-20261222-seasons) | Seasons on recipes |
+| [20261222-sheets.md](decisions-20261222-sheets) | Sheets: which forms open in one, Filters and Sort on a PC, no swipe down |
+| [20261222-short-messages.md](decisions-20261222-short-messages) | The short message at the bottom of the window: its look, Undo after a removal |
+| [20261223-wiki-from-docs.md](decisions-20261223-wiki-from-docs) | The wiki generated from the docs, following them on every push to main |

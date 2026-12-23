@@ -1,0 +1,206 @@
+# Week plan, freezer reminders and shopping days
+
+Source: the features "Week plan, freezer reminders, add to shopping list" (records 1 to 4) and "Freshness warning" (records 5 to 11), 2026-12-15, "Recipe page: Make it button and plus menu" (record 12), 2026-12-17, "Seen nearby: app and client" (record 13), 2026-12-22, and "Sheets, week cards, messages" (records 14 to 17), 2026-12-22, from the autopilot's questions. Only Roel's decisions are here.
+
+## 1. How does the freezer reminder reach people?
+
+**Decision:** with Web Push from the server, at 20:00 the evening before by default (Roel, 2026-12-15). It is built: see [Freezer reminders](features-freezer-reminders).
+
+**Alternatives**
+- **Web Push from the server (chosen):** arrives with the app closed. Needs push subscriptions, server keys, a job every 5 minutes and a service worker handler.
+- A line in the app only: nothing when the app is closed.
+- Mail at 20:00: RSipe keeps 10 mails a day, shared with sign-in codes.
+
+**Why:** a reminder only helps when the app is closed. [Record 1 of Step timers](decisions-20261208-step-timers#1-what-does-a-step-timer-do-on-a-locked-phone) rejected server push for timers only.
+
+**Undo:** medium: drop the job, the table and the handler.
+
+## 2. Who owns a week plan?
+
+**Decision:** one plan per group, which every accepted member sees and changes, and an "Only me" plan for each member, outside any group (Roel, 2026-12-15).
+
+**Alternatives**
+- **A plan per group, plus Only me (chosen):** a household plans together. Kept on the server.
+- An own plan per member, with a group only for the head count.
+- On the device only, like the shopping list: rules out Web Push.
+
+**Why:** a household plans together. **Undo:** hard once plans hold data.
+
+## 3. How is a day laid out?
+
+**Decision:** any number of meals per day, with no slots, and a meal can cover later days (Roel, 2026-12-15).
+
+**Alternatives**
+- **Any number of meals, no slots (chosen):** the simplest model that fits dinners, lunches and baking.
+- One dinner per day.
+- Breakfast, lunch and dinner slots.
+
+**Why:** the simplest model that fits. **Undo:** medium: slots can be added later as a column.
+
+## 4. What does the reminder hold?
+
+**Decision:** the frozen portions of a meal, and also the ingredients ticked "from the freezer" when planning (Roel, 2026-12-15).
+
+**Alternatives**
+- **Portions and ticked ingredients (chosen):** Roel picked both in one feature.
+- Leftover portions only, with frozen ingredients later.
+
+**Why:** Roel picked both in one feature. **Undo:** cheap: drop the tick and its table.
+
+## 5. When is the freshness warning designed and built?
+
+**Decision:** after the week plan, designed once its design was written and built after its pull request merged (Roel, 2026-12-15).
+
+**Alternatives**
+- **Wait (chosen):** no rework, but later.
+- Fold the warning into the week plan feature: one design, but that work grows.
+- Design on assumptions, or build stacked on its branch: sooner, with a risk of rework.
+
+**Why:** the warning depends on the week page's day layout and owner.
+
+**Undo:** cheap.
+
+## 6. Which day counts as the buying day?
+
+**Decision:** Roel's own answer: a plan can set several shopping days, and "add to shopping list" takes either the days up to the next shopping day or the full list (Roel, 2026-12-15).
+
+**Alternatives**
+- **Several shopping days per plan (chosen, Roel's own):** fits more than one trip, needs stored data.
+- Today: nothing stored, but wrong for a later trip.
+- One shopping day per plan: one trip a week only.
+- The day the list was filled: no setting, but off when you shop a day later.
+
+**Why:** a household shops more than once a week.
+
+**Undo:** medium: the days are stored data.
+
+## 7. Where does the warning show, and what clears it?
+
+**Decision:** under the meal on its cooking day, cleared by ticking the ingredient "Take from the freezer" (Roel, 2026-12-15). It is built: see [Week plan](features-week-plan#the-freshness-warning).
+
+**Alternatives**
+- **Under the meal, the freezer tick clears it (chosen):** the list stays as it is.
+- Also on the shopping list line: seen while shopping, but the list's stored format changes.
+- Under the meal, always shown: simpler, but it nags after freezing.
+
+**Why:** bought now and frozen is safe.
+
+**Undo:** cheap.
+
+## 8. Where do the "days fresh" values come from?
+
+**Decision:** Voedingscentrum's Bewaarwijzer, one read-only download through its site API, each row citing the product; rows it lacks are filled by Claude and marked "not checked online" (Roel, 2026-12-15). It is built: the values are in `20261219-days-fresh.csv`, see [Recipe data](features-recipe-data#seed-list).
+
+**Alternatives**
+- **Voedingscentrum, else Claude (chosen):** Dutch advice, through an undocumented API; only numbers are copied.
+- The USDA FoodKeeper file: open data, but US advice and English names.
+- Claude fills every row: no outside read, every value unchecked.
+
+**Why:** Dutch advice, the source of the freeze rule.
+
+**Undo:** cheap: a new CSV and migration.
+
+**Replaced by** [record 6 of Public repository](decisions-20261222-public-repository#6-where-do-cup-weights-and-days-fresh-come-from) (2026-12-22), in part: USDA FoodKeeper replaces Voedingscentrum; Claude's own rows stay.
+
+## 9. Where are shopping days kept?
+
+**Decision:** per plan on the server: a group's are shared by its members, "Only me" has its own (Roel, 2026-12-15).
+
+**Alternatives**
+- **Per plan, shared (chosen):** the same on every device, needs a database change.
+- Per device: no database change, but members see other trips and warnings.
+- Per member for all plans: simple, but a group can't share one rhythm.
+
+**Why:** the group shops together.
+
+**Undo:** cheap: additive columns.
+
+## 10. What happens on a plan with no shopping days?
+
+**Decision:** the list works as before, and the warning counts from today, on the week that holds today only (Roel, 2026-12-15).
+
+**Alternatives**
+- **Count from today (chosen):** works without setup, but later weeks warn nothing.
+- No warnings until days are set, with a hint: more exact, but it needs setup.
+
+**Why:** setting shopping days stays optional.
+
+**Undo:** cheap.
+
+## 11. How does the list pick a trip?
+
+**Decision:** the button opens a choice with one option per trip in the days shown and "All days shown", the next trip picked first; a trip past the days shown keeps its later days (Roel, 2026-12-15).
+
+**Alternatives**
+- **Pick a trip or all (chosen):** any trip on its own, one tap more.
+- Two buttons, "next trip" and "all": quicker, but not the trip after.
+- A trip cut off at the days shown: less to read, but its later meals are left out.
+
+**Why:** any trip can be added on its own.
+
+**Undo:** cheap: the page only.
+
+## 12. What does a repeat add of a recipe mean for the week plan?
+
+**Decision:** the same recipe on the same start day of the same plan is added once; a different day adds a meal (Roel, 2026-12-17, from the autopilot question).
+
+**Alternatives**
+- **Once per plan, recipe and day (chosen, recommended):** cooking a dish twice a week stays possible.
+- Keep as before: each add is a new meal, so the same recipe can be on one day twice.
+- Once per week: blocks a dish that is cooked twice.
+
+**Why:** a repeat add should not pile up meals by accident. **Undo:** cheap: one server check.
+
+## 13. Which words does the freezer reminder's title use?
+
+**Decision:** the week plan's, in Dutch and English (Roel, 2026-12-22, from the autopilot question).
+
+**Alternatives**
+- **The week plan's words (chosen, recommended):** one wording in both places: "For tomorrow, move from the freezer to the fridge".
+- Keep the short title: shorter in an open notification.
+
+**Why:** a closed notification cuts both after about ten letters, and Chrome on Android showed both without a warning (tested on a phone). **Undo:** easy, two texts.
+
+## 14. How does the week plan look?
+
+**Decision:** a card per day, the day above its meals, with photos (Roel, 2026-12-22, from the autopilot question).
+
+**Alternatives**
+- **Day above, with photos (chosen, recommended):** reads best with long names and on a narrow phone.
+- Day at the left, without photos: almost the whole week on one screen, but plainer.
+- One day at a time under a row of days: very short, but no view of the week.
+
+**Why:** Roel's pick from the pictures. **Undo:** easy, client only.
+
+## 15. Where do the plan and the shopping days go?
+
+**Decision:** behind one button with the plan's name, which opens a sheet with both (Roel, 2026-12-22, from the autopilot question).
+
+**Alternatives**
+- **One button and a sheet (chosen, recommended):** the days start at the top, and you still see whose plan it is.
+- The plan on the page, shopping days in a sheet: one tap to switch, one row more.
+- Both at the bottom of the page: no sheet, but far down.
+
+**Why:** they took a third of the screen. **Undo:** easy.
+
+## 16. What does "+" on a day do?
+
+**Decision:** it opens a sheet to pick one of your recipes, then the form with that day filled in (Roel, 2026-12-22, from the autopilot question).
+
+**Alternatives**
+- **That sheet (chosen, recommended):** you stay on the week page.
+- Go to the Recipes page: less to build, but you pick the day again.
+- No "+": an empty day does nothing.
+
+**Why:** before this, a meal could only be planned from its recipe. **Undo:** easy.
+
+## 17. How do you pick the cooking day?
+
+**Decision:** two weeks of day buttons, and "Another day" for the phone's date field (Roel, 2026-12-22, from the autopilot question).
+
+**Alternatives**
+- **Two weeks (chosen, recommended):** one tap, and no day gets lost.
+- One week: shorter, but next week needs "Another day".
+- Keep the date field: no work, but Android's own dialog.
+
+**Why:** the planner works with days. **Undo:** easy.

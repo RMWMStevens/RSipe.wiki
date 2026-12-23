@@ -1,0 +1,73 @@
+# CI runs and runners
+
+Source: project notes, the feature "Speed review: cheaper CI". Dates: 2026-12-22. Only Roel's decisions are here. Earlier CI decisions are in [Delivery and CI](decisions-20261206-delivery-and-ci).
+
+## 1. Do runs by hand run the tests and format check?
+
+**Decision:** no, only when asked for (Roel, 2026-12-22, from the speed review, point 5).
+
+**Alternatives**
+- **Leave them out unless asked for (chosen):** they already run on the PC; saves about 10 of 15 minutes per run.
+- Keep them in every full run by hand: more minutes, and a Linux-only failure shows at once.
+
+**Why:** Actions minutes are too few: full branch runs used 429 billed minutes from 15 to 21 Dec. The risk: a failure that shows only on Linux is found later. **Undo:** easy, change the default choice.
+
+**Replaces** [record 12](decisions-20261206-delivery-and-ci#12-can-a-branch-run-be-cheaper-than-the-full-build) and [record 19 of Delivery and CI](decisions-20261206-delivery-and-ci#19-does-a-push-to-main-still-run-the-net-tests-and-the-format-check), in part.
+
+**Replaced by** [record 6](#6-does-ci-run-everything-once-the-repo-is-public) (2026-12-22), in part: a run in a public repo runs them.
+
+## 2. When does a push to main run the Linux checks?
+
+**Decision:** only when `deploy/` or `.github/` changed since the last green run on `main` (Roel, 2026-12-22, from the speed review, point 7, and the autopilot question).
+
+**Alternatives**
+- **Since the last green run (chosen):** a change in a run that failed or never started is still tested by the next one. Needs the right to read the list of runs and a checkout with full history.
+- Since the push before: a few lines simpler, but a change in a run that never started is not tested on `main`.
+- Never on a push: the simplest, but only the run on the branch tests them.
+
+**Why:** about 30 s per push; 55 of the 71 pushes since 15 Dec that build touched neither folder. The risk: a new runner image can break a test unseen. **Undo:** easy, drop the condition.
+
+## 3. Does a push skip the Node tests when no script changed?
+
+**Decision:** no, they run on every push (Roel, 2026-12-22, from the autopilot question).
+
+**Alternatives**
+- **Keep them on every push (chosen):** they take 4 to 9 s and test code that goes to users.
+- Skip them when `wwwroot/`, `tests/js/` and `.github/` did not change: saves those seconds on about 3 in 10 pushes, and needs a second list of folders to keep right.
+
+**Why:** little to win. **Undo:** easy.
+
+## 4. Where does the build skip the WebAssembly link step?
+
+**Decision:** only in CI's build of the app; the publish links as before (Roel, 2026-12-22, from the speed review, point 6, and the autopilot question).
+
+**Alternatives**
+- **Only in CI's app build (chosen):** that build is not tested or shipped. With building only the app it saves about 29 s.
+- Everywhere, also on the PC: a clean build of the solution took 9.5 and 11.1 s instead of 22.3 and 16.6 s, but dev builds and tests would run without the linked runtime.
+
+**Why:** tests and dev builds keep behaving like the published app. **Undo:** easy, one property.
+
+**Replaces** [record 17 of Delivery and CI](decisions-20261206-delivery-and-ci#17-should-cis-build-skip-the-webassembly-relink), in part.
+
+## 5. Which runner does the deploy job use?
+
+**Decision:** `ubuntu-slim` (Roel, 2026-12-22, from the speed review, point 8).
+
+**Alternatives**
+- **`ubuntu-slim` (chosen):** $0.002 a minute instead of $0.006; the job takes 28 s and needs only ssh, curl and jq.
+- `ubuntu-latest`: the runner before.
+
+**Why:** saves about 40 normal minutes a week (the speed review's figure). **Undo:** one word.
+
+## 6. Does CI run everything once the repo is public?
+
+**Decision:** yes, and only while it is public (Roel, 2026-12-22, from the chat).
+
+**Alternatives**
+- **Full only while public (chosen):** pull requests and pushes to `main` run the tests, the format check and all server script tests; while private they run as little as before.
+- Full always: paid minutes run out while private.
+- As little as before, also while public: no tests in CI, though they cost nothing.
+
+**Why:** public runners are free. **Undo:** easy, the repository variable `CI_PROFILE` picks a profile.
+
+**Replaces** [record 8](decisions-20261206-delivery-and-ci#8-how-much-ci-should-run) and [record 19 of Delivery and CI](decisions-20261206-delivery-and-ci#19-does-a-push-to-main-still-run-the-net-tests-and-the-format-check), and [record 1](#1-do-runs-by-hand-run-the-tests-and-format-check), in part.

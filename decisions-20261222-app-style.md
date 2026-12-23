@@ -1,0 +1,125 @@
+# App style
+
+Source: the features "App style refresh", 2026-12-22, "Shared recipe page: soft tiles and chips", 2026-12-23, and "Blue name on the landing and down pages, blue notices", 2026-12-23. Only Roel's decisions are here.
+
+## 1. Which look does the app get?
+
+**Decision:** "Calm" is the new default and replaces the old look, "Ink and yellow" comes beside it, and a Look setting switches (Roel, 2026-12-22, from the autopilot question).
+
+**Alternatives** (drawn as mockups)
+- **Calm, with Ink and yellow added (chosen):** two looks to keep in step.
+- Photo first (the recommended option): large dish photos, weak for recipes without a photo.
+- Calm only: one look, soft cards on a light or dark page.
+- Ink and yellow only: the logo's two colours, lines instead of cards.
+
+**Why:** "I like designs Calm much better over today so use that as the new default. I also think the ink yellow one looks cool, so add that." **Undo:** CSS and one setting.
+
+**Replaces** [record 4 of Light mode](decisions-20261208-light-mode#4-which-light-colours-does-the-app-use).
+
+## 2. Which style settings does the app get?
+
+**Decision:** Accent colour and Text size (Roel, 2026-12-22, from the autopilot question).
+
+**Alternatives**
+- **Accent colour and Text size (chosen):** the accent must work in both looks.
+- Compact list: smaller cards in the recipe list.
+- Corner size: round or square corners.
+
+**Why:** Roel's pick. **Undo:** easy, client.
+
+## 3. How does the accent colour work in Ink and yellow?
+
+**Decision:** the accent takes the yellow's place and the black stays (Roel, 2026-12-22, from the autopilot question). In light it colours what is picked, in dark the main buttons too.
+
+**Alternatives**
+- **It replaces the yellow (chosen):** the look keeps its black.
+- Yellow only, with the setting hidden in this look: simplest, no choice.
+- The accent on the light buttons too: less black.
+
+**Why:** the look keeps its black, and every colour pair passes the contrast check. **Undo:** easy, CSS.
+
+## 4. May buttons lose their edge?
+
+**Decision:** yes: a button that is not the main one has a soft fill and no edge (Roel, 2026-12-22, from the autopilot question).
+
+**Alternatives**
+- **A soft fill without an edge (chosen):** calmer pages. The words carry the button, at least 4.5:1 on the fill.
+- Keep an edge of 3:1: every button stands out more, and the page stays busy.
+
+**Why:** the biggest step to a calmer page. **Undo:** easy, CSS.
+
+## 5. What does pulling a page down do?
+
+**Decision:** it stays: Chrome's own reload, on the pages where nothing typed is lost (Roel, 2026-12-22, from the autopilot question). It confirms [record 8 of App updates](decisions-20261214-app-updates#8-which-pages-block-pull-to-refresh).
+
+**Alternatives**
+- **Keep it (chosen):** an installed app has no other reload button.
+- Refresh only the list.
+- Off, with a refresh when the app comes back.
+- Off.
+
+**Why:** no work. **Undo:** not needed.
+
+## 6. Which bigger parts follow the refresh?
+
+**Decision:** bottom sheets for Filters and Sort, the week plan as day cards, and short messages at the bottom (Roel, 2026-12-22, from the autopilot question). Each gets a design with a picture first, then its own PR.
+
+**Alternatives**
+- **Those three (chosen).**
+- Also shorter group and food pages: not picked.
+
+**Why:** Roel's pick. **Undo:** per part.
+
+## 7. How many small audit points go in?
+
+**Decision:** all the small points of the app polish audit that were advised (Roel, 2026-12-22, from the autopilot question). Examples: empty screens with a button, a Paste button next to link fields, pressed and hover states.
+
+**Alternatives**
+- **All of them (chosen).**
+- Only the style points.
+
+**Why:** the same CSS and pages, one round of checks. **Undo:** per point.
+
+## 8. Which places turn blue?
+
+**Decision:** the name "RSipe" next to the logo on the landing page and the down page is blue (`#1b5cc8` light, `#5b9dff` dark), and the notices in Ink and yellow (the update banner, the install banner, the import notice) are blue with white text in both themes. Links stay as they are in every look, and the number badges stay as they are (Roel, 2026-12-23, picked from the "Blue accent places" mockups; the dark blue is one blue for the name everywhere, his consistency rule).
+
+**Alternatives**
+- **Only the name on those two pages and the notices (chosen).**
+- Blue links and number badges too. Not picked: links "make everything look extremely cheap", and badges should look less like a notification dot.
+
+**Why:** Roel's pick from the mockups; every new pair passes the contrast check. **Undo:** CSS only.
+
+## 9. Are the Ink notices blue on paper too?
+
+**Decision:** no, on screen only (Roel, 2026-12-23, from the autopilot question).
+
+**Alternatives**
+- **Screen only (chosen, recommended).**
+- Hide the import notice in print.
+- Keep the blue on paper.
+
+**Why:** paper keeps the print palette in every look. **Undo:** easy, one media query.
+
+## 10. Does the shared recipe page get the app's soft style too?
+
+**Decision:** yes: its tiles and chips get the soft fill without an edge, and the name "RSipe" loses its blue, so the page and the app look the same (Roel, 2026-12-23, from a note line).
+
+**Alternatives**
+- No other options were weighed: Roel's wish.
+
+**Why:** "so both look the same", in Roel's note. **Undo:** easy, CSS only.
+
+**Replaced by** [record 11](#11-what-colour-is-the-name-rsipe-next-to-the-logo) (2026-12-23), in part: the name is blue again.
+
+## 11. What colour is the name "RSipe" next to the logo?
+
+**Decision:** blue again, everywhere the name shows next to the logo, on the shared recipe page and in the app's top bar in both looks: the blue it had before the Ink and yellow style (`#5b9dff` dark, `#1b5cc8` light), with text contrast of at least 4.5:1 and no setting (Roel, 2026-12-23, from the change request).
+
+**Alternatives**
+- **The blue back, no setting (chosen):** the same blue in both looks and every accent.
+- A setting for the name's colour: Roel does not want one.
+
+**Why:** he likes the blue for the name next to the logo. **Undo:** easy, CSS only.
+
+**Replaces** [record 10](#10-does-the-shared-recipe-page-get-the-apps-soft-style-too), in part.

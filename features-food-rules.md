@@ -1,0 +1,81 @@
+# Food rules
+
+A member says what they avoid or don't like: a diet, allergens and single ingredients. RSipe then warns on a recipe, in cooking mode and on the recipe list, and can pick a fitting variation. Only the member can change their rules. They are private until the member accepts a group: then the others in it see them with the member's name, in their warnings and on the group page, unless the member switches sharing off (the checkbox below). The warnings are an aid, not a guarantee: they are only as good as the labels of the catalogue ingredients.
+
+## What the member sees
+
+```mermaid
+block-beta
+    columns 3
+    back["‹ Back"] title["Food rules"]:2
+    diet["Diet: (•) None  ( ) Vegetarian  ( ) Vegan"]:3
+    allergens["Avoid, allergens: [ ] Gluten [x] Milk [ ] Eggs … (14 checkboxes)"]:3
+    avoid["Ingredients you avoid: Add an ingredient + chips"]:3
+    dislike["Don't like: Add an ingredient + chips"]:3
+    share["[x] Share my food rules with my groups"]:3
+    note["The warnings are an aid, not a guarantee. Only you can change your food rules. Nobody sees them before you join a group. In a group you joined, the others see your rules with your name, as long as the switch above is on.   [ Save ]"]:3
+```
+
+- **The page** is `/app/account/food-rules`, behind a row on the account page for every member. It loads the rules and the catalogue (the [ingredient list](features-offline-drafts#the-ingredient-list)) when it opens, and saves everything in one call. After a save the "Save" button shows a check mark and "Saved" for 2 seconds, and a hidden status region says "Your food rules are saved." until the next change ([Save button](features-save-button)); a failed save shows a line and the button stays "Save". The [group page](features-groups#the-pages) uses the same controls (`FoodRuleFields`).
+- **Who's eating:** the checks below use the member's rules and the rules of the others eating together: the [Who's eating](features-whos-eating) pick, or without one the default group. A warning from a rule that is not the member's names the person ("milk: Anna", "Ben's diet") or the group ("rule of group {name}"), and their dislikes are named too. How it is built is in [Food rules of a group](features-group-food-rules).
+- **Sharing with groups:** a checkbox under the pickers, "Share my food rules with my groups", on by default (`Users.ShareFoodRules`). It is saved with the rules (`shareWithGroups` in `PUT /api/v1/me/food-rules`; left out or `null` keeps the stored value, so an older client cannot switch it). It covers dislikes too. Off: the member's rules and dislikes are in nobody else's checks, and the others see "Not checked: {name} does not share their food rules". The member's own checks do not change. It is a setting of the account, so it holds on every device.
+- **Diet:** None, Vegetarian or Vegan. Vegetarian avoids fish and meat; Vegan avoids everything that is not vegan.
+- **Avoid:** any of the 14 EU allergens, and catalogue ingredients. **Don't like:** catalogue ingredients only. An ingredient is in at most one list, and the two lists hold at most 50 ingredients together; a full list says so and offers no more. The pickers are those of the [search filters](features-search#what-the-user-sees), and tell a screen reader the same.
+- **The recipe page** shows, above the ingredients, a collapsible block for the picked variation. It starts open while a line is avoided or swapped, its swaps are turned off, or a person eating is not checked. Its lines are "Leave out: cumin (your rule), butter (milk)", "Check: pesto. Their labels are not known yet." and, quietly, "You don't like: mushrooms". Each line of the list has a word before it: "avoid" (and the line is struck through), "check" or "don't like" (no strike-through). In a step, the name of an avoided ingredient is struck through, with a hidden "(avoid)" for a screen reader. The rules of the others eating count too, also for a member without rules. With no rules at all, the member sees no block and no strike-through, unless a person eating with them ([Who's eating](features-whos-eating)) has not accepted or does not share: then the block holds a "Not checked" line for each.
+- **A fitting variation** opens on its own when the page opens without `?variation=` in the address, the original has an avoided line, and one of the author's variations fits. A line under the picker says "Shown as Vegan for your food rules" (the name in a span with its own language when that is not the app's, `NameInSentence`). Picking Original, or removing a variation the member contributed (the page then shows Original), keeps Original for that recipe, also when the page opens again (coming back from cooking mode or a timer), until the member picks a variation, picks "Show swaps", opens or saves the food rules page, changes who's eating, or the session ends: `FoodRulesStore` holds the pick in memory. "Show without swaps", on the recipe page and in cooking mode, only drops the [swaps](features-swaps) (a second set in the store, `SwapsTurnedOff`) and keeps the variation. Cooking mode and the timers follow the variation shown, as for any pick.
+- **Cooking mode** shows the same block and marks on the ingredients screen and, in the [wide layout](features-wide-layout), beside each step, and above the text of a step that names an avoided ingredient: "Leave out cumin". Ticking a struck line works as for any line.
+- **The recipe list** marks a card with a warning icon and "Breaks your food rules", or "Fits with swaps" when every breaking line has a fitting [swap](features-swaps#the-recipe-list). The filters sheet has a switch "Fits my food rules" for a member with a diet or an avoid rule, or with such rules among the others eating. On, the list leaves out the marked recipes, except those that fit with swaps. It is a chip, counts as one filter, is `fits=1` in the API, and is off at each start like the other filters.
+- **When the rules can't be loaded:** every check acts as if the member has no rules, so the recipe page and cooking mode's ingredients screen show a box where the block sits: "Your food rules could not be loaded, so this page does not warn about them." (Dutch: "Je voedselregels konden niet worden geladen, dus deze pagina waarschuwt er niet voor."), with a "Try again" button. The shopping page shows the same box with "…so the list shows the ingredients without swaps." (`FoodRulesNotice` with `ForShopping`). It is the warning look of the editor's notices (`.notice notice-warning`, `role="alert"`, contrast as in [Looks and palettes](features-palettes)) and is left out of print. Try again loads the rules again; the box goes and the marks show when it works. It also loads again by itself when the app finds the API reachable again (`FoodRulesNotice`). The box shows only when no rules were loaded in this sign-in: after a change to a group the old rules stay in use, so a failed reload shows nothing. The filters sheet's "Fits my food rules" switch stays hidden while the rules are missing. A 401 shows no box: the session ends instead ([Accounts](features-accounts#the-app)). [Roel's decision](decisions-20261210-food-rules#7-where-does-the-notice-for-a-failed-food-rules-load-show-and-how).
+- **Not on paper, not on the share page:** the block, the words, a cooking step's "Leave out" line and the "Shown as" line are left out of print, and the strike-throughs are cancelled. The share page at `/r/{code}` has no member, so it shows none of this.
+- **Swaps:** after the fitting variation is picked, each line that is still avoided is swapped for the first fitting [swap](features-swaps) of the catalogue and marked with a star. "Show without swaps" turns them off. The block lists the swaps. The Print row and the share page show the recipe as written; Ctrl+P keeps the swaps.
+- **Not the diet and allergen icons:** the row of [diet and allergen icons](features-diet-and-allergen-icons) never reads the rules. A chip for an allergen the member avoids looks like any other, on the recipe page and in cooking mode.
+- **Not on the shopping list:** the [shopping list](features-shopping-list) shows no food rule marks. "Add to shopping list" keeps the variation shown, also one the page opened on its own for the rules, and whether the swaps were on; the page sums the lines with the member's swaps on top, and keeps no rule on the device ([Variations and swaps](features-shopping-list-amounts#variations-and-swaps)).
+
+## What each line gets
+
+`FoodRuleCheck.Of` checks one ingredient against the rules and gives one status:
+
+| Status | When | Shown |
+|---|---|---|
+| Avoid | The ingredient is on the avoid list, or has an avoided allergen, or its diet is one the member's diet does not allow (meat for a vegetarian) | "avoid" word, strike-through, "Leave out" line in the block, with the reasons |
+| Check | The member has an allergen rule and the ingredient's allergens are not known, or has a diet and its diet is not known | "check" word, "Check" line in the block |
+| Dislike | The ingredient is on the don't-like list | "don't like" word, quiet line in the block |
+| (none) | Anything else | Nothing |
+
+Avoid wins over Check, and Check over Dislike: health before taste. An unknown label never counts as a match, so an ingredient with no labels never gives Avoid by its allergen or diet. In the catalogue, `Allergens` is `null` while not known and `None` when the ingredient has none (`LabelsVerified` says whether a person checked it).
+
+```mermaid
+flowchart LR
+    Rules["FoodRules"] --> Report["FoodRuleReport.Of: one status per shown line"]
+    Lines["Applied lines of the picked variation"] --> Report
+    Report --> Block["FoodRuleBlock"]
+    Report --> Marks["RuleLine: word and strike"]
+    Report --> Strikes["StepStrike: avoided names in a step text"]
+    Rules --> Fit["FitVariation.Pick"]
+    Fit --> Page["Recipe page picks a variation"]
+```
+
+- **The fitting variation** (`FitVariation.Pick`): the code of a variation must match the rules (Vegan for a vegan diet; Vegetarian or Vegan for a vegetarian diet; Gluten free for avoided gluten; Dairy free for avoided milk), and its lines must give fewer avoided lines than the original. The first one in the author's order wins. Nothing is picked when the original has no avoided line. Only the author's variations are looked at: a variation that another member [contributed](features-contributed-variations) is never opened on its own, because the author did not make it. A member can still pick one by hand.
+- **Names in steps** (`FoodRuleReport.StrikesIn`): the same matching as the amounts in steps (`IngredientMentions`), over every shown ingredient, and only the names of avoided ones are struck. The longest name wins, so "coconut milk" is not struck for an avoided "milk". The match follows the catalogue names and plurals in either language, and the ingredient's [short words](features-ingredient-coverage#short-words) ("boter" for roomboter).
+
+## On the device, API, privacy and data
+
+The device keeps the rules in memory only, never in `localStorage`, because they can hold health data. The calls, what is logged and the tables are in [Food rules: device, API, privacy and data](features-food-rules-details).
+
+## Words and access
+
+Every text is in Dutch and English, in `FoodStrings.resx` and `FoodStrings.nl.resx` (`ResourceFileTests` checks both files have the same keys; `FoodStringsTests` checks every allergen has a name). Some texts sit with their neighbours in `Strings.resx` and `Strings.nl.resx`: the delete page's line (`DeleteFactFoodRules`), the group page's texts and the remove label of an ingredient chip (`RemoveIngredient`, shared with the filter panel). The strike-through always comes with a word, so no meaning rests on the line alone. The marks use the palette tokens `--danger`, `--warning`, `--warning-bg` and `--muted`, no new colours. The block's summary, the switch and the checkboxes are at least 44 px high.
+
+## Not here yet
+
+Dislikes in a group's extra rules, a maximum spice level, a "check the label" note for mixes such as a spice mix, a dislike on an allergen, and a mark that looks at the lines a variation adds.
+
+## Files
+
+- The files for a group's rules are listed in [Food rules of a group](features-group-food-rules#files), those of the pick in [Who's eating](features-whos-eating#files)
+- `src/RSipe.Lib/Food/`, `src/RSipe.Lib/Recipes/IngredientName.cs`, `RecipeSummary.cs`, `RecipeQuery.cs`
+- The files of the device store, the API and the tables are in [Food rules: device, API, privacy and data](features-food-rules-details#files)
+- `src/RSipe.Client/Pages/FoodRulesPage.razor`, `RecipePage.razor` (the rules are applied in `RecipePage.Variations.cs`), `CookingPage.razor`, `RecipeList.razor`, `AccountPage.razor`, `DeleteAccount.razor`
+- `src/RSipe.Client/Components/FoodRuleBlock.razor`, `NameInSentence.razor`, `FoodRulesNotice.razor`, `RuleLine.razor`, `FoodText.cs`, `StepText.razor`, `StepList.razor`, `CookingIngredients.razor`, `RecipeFilterPanel.razor`, `RecipeSearchBar.razor`, `IngredientFilterPicker.razor`
+- `src/RSipe.Client/Resources/FoodStrings.cs`, `FoodStrings.resx`, `FoodStrings.nl.resx`, `Strings.resx`, `Strings.nl.resx`, `src/RSipe.Client/wwwroot/css/variations-and-food-rules.css` (the "Food rules" block), `src/RSipe.Client/wwwroot/css/print.css`
+- `tests/RSipe.Lib.Tests/Food/`, `tests/RSipe.App.Tests/FoodStringsTests.cs`

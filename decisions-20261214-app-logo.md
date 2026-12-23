@@ -1,0 +1,32 @@
+# App logo
+
+Source: the features "App logo" and "Logo left aligned", on 2026-12-14. Only Roel's decisions are here.
+
+## 1. Which logo does RSipe use?
+
+**Decision:** option 5, an R whose bowl is a spiral, near-black `#161616` on yellow `#F5C518`, as the app icon and as a mark beside the name "RSipe", with the PNGs drawn by a script in the repo (Roel, 2026-12-14, from a note line, "for now").
+
+**Alternatives**
+- **5. R lettermark with a spiral bowl on yellow (chosen):** `#161616` on `#F5C518` is 11.1:1.
+- 1. Fusilli on blue: yellow `#F5C518` on blue `#1B5CC8` is 3.78:1.
+- 2. Fusilli on near-black: 11.1:1, but the square merges with a dark card.
+- 3. Fork with a spiral on blue: white on `#1B5CC8` is 6.16:1.
+- 4. Pot with spiral steam on green: white on `#1E7B4F` is 5.25:1.
+
+**Why:** Roel's pick from five concepts drawn on 2026-12-14; none uses orange or cream. The icon is also the favicon, the install page's icon and the mark in the top bar. **Undo:** cheap: swap `tools/render-icons/logo.svg`, run the script, and use new file names (Chrome on Android fetches an icon again only at a new URL).
+
+## 2. Where does the logo sit in the top bar?
+
+**Decision:** at the left, with "RSipe", in the top bar of the app and of the share page (Roel, 2026-12-14, from a note line).
+
+**Alternatives**
+- **Left (chosen):** 16 px from the window's edge, as a phone page's content; the buttons stay right.
+- Centred (as built): needed an empty left column as wide as the buttons.
+
+**Why:** Roel's wish. **Undo:** cheap, CSS only (`app.css`, `share.css`).
+
+**Replaces** [record 4 of Language](decisions-20261207-language#4-where-does-the-way-to-the-settings-page-go-now-that-the-theme-button-leaves-the-top-bar) on the top bar's empty left column.
+
+**Replaced by** [record 12 of Wide layout](decisions-20261218-wide-layout#12-how-wide-are-the-top-bars-logo-and-buttons-on-a-big-screen) (2026-12-21), in part: wider than 74rem, it keeps to the 72rem width.
+
+**Replaced by** [record 1 of Main navigation](decisions-20261222-main-navigation#1-where-do-the-main-places-go-on-a-phone) (2026-12-22), in part: the bottom bar.

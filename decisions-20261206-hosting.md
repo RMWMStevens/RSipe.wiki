@@ -1,0 +1,237 @@
+# Hosting
+
+Source: project notes, 2026-12-06 to 2026-12-23. Only Roel's decisions are here.
+
+## 1. Which database does RSipe use?
+
+**Decision:** SQLite (Roel, 2026-12-06; alternatives from the design question and the plan).
+
+**Alternatives**
+- **SQLite (chosen):** Microsoft's own EF Core 10 provider, no server process or password.
+- **MariaDB, Microting fork:** reuses the MariaDB already on the server, but the provider is a community fork of Pomelo (Microting 10.0.14). Pomelo itself had no EF Core 10 release (newest 9.0.0, checked 2026-12-06).
+- **PostgreSQL:** Npgsql's official EF Core 10 provider, but a new service to run, patch and back up, using extra memory.
+- **Stay on EF Core 9:** out of support since 2026-11-10, with .NET 9 (the plan).
+- **MongoDB:** no fixed tables, but the links between recipes, catalogue, groups and rules would be left to the code (the plan).
+
+**Why:** Microsoft's own provider, no server or password, and a backup is one file. **Undo:** move the data and write new migrations.
+
+## 2. Where does the app run, and under which name?
+
+**Decision:** on the existing server, as its own virtual server with its own user and port, behind Apache and Cloudflare. rsipe.com is the app; rsepi.com redirects to it through Cloudflare (Roel, 2026-12-06, from the product plan; alternatives from the note).
+
+**Alternatives**
+- **rsipe.com is the app (chosen):** as the product plan says.
+- **rsepi.com is the app:** the older server plan for .NET apps, where rsipe.com only redirects to it.
+
+**Why:** the product plan names rsipe.com as the app. The server had memory and disk to spare on 2026-12-06. The app's own memory use was not measured yet. **Undo:** a new name is a new origin: installed apps keep their own data and login.
+
+## 3. What does a visitor see when the app is stopped or restarting?
+
+**Decision:** the fallback page and the "retrying" banner are part of the first release (Roel, 2026-12-06; alternatives from the design question and Roel, 2026-12-18). Apache shows a plain "RSipe is back in a moment" page, status 503. An installed app runs from its cache and shows "Can't reach RSipe, retrying...".
+
+**Alternatives**
+- **Fallback page and banner in the first release (chosen):** the Apache part goes in the server settings Roel pastes anyway.
+- **The plan's list only:** the first release keeps to what the plan names; the fallback becomes its own small piece later.
+- **Only the banner in the app:** no Apache page, but a browser visitor gets the default error page.
+
+**Why:** the plan wants the app to survive a short outage. **Undo:** easy.
+
+**Replaced by** [record 2 of Offline use](decisions-20261221-offline-use#2-how-does-not-connected-show) (2026-12-20), in part: the banner becomes a notice and a top-bar icon.
+
+## 4. Which devices are used for testing?
+
+**Decision:** a Pixel 9 Pro (Chrome) and Windows 11 (Firefox). A family member tests on an iPhone later; Roel has no Apple device. For start-time measurements, Roel's ASUS Zenfone 9 stays connected to his PC (Roel, 2026-12-06 and 2026-12-07; alternatives from Roel, 2026-12-18).
+
+**Alternatives**
+- **Pixel, Windows and a family member's device (chosen).**
+- No other options were weighed: Roel's wish.
+
+**Why:** the code stays as browser-agnostic as possible. Checks that need an Apple device go in a separate list for someone who has one. **Undo:** easy.
+
+## 5. Which .NET version does the app use?
+
+**Decision:** .NET 10, as the plan says (Roel, 2026-12-06; alternatives from the note).
+
+**Alternatives**
+- **.NET 10 (chosen):** a long-term support release.
+- **.NET 11:** the newest release (EF Core 11.0.0 on NuGet), with the same end of support, but not a long-term support release.
+
+**Why:** .NET 10 is a long-term support release, and both .NET 10 and .NET 11 are supported until 2028-11-14 (endoflife.date, read 2026-12-06). **Undo:** change the target framework, `global.json` and the server's runtime.
+
+## 6. Which address is the real one: rsipe.com or www.rsipe.com?
+
+**Decision:** www.rsipe.com redirects to rsipe.com with a 301 at Cloudflare, keeping the path. Roel agreed on 2026-12-07 and can still overrule it. Alternatives from Roel, 2026-12-18.
+
+**Alternatives**
+- **rsipe.com, www redirects (chosen).**
+- **www.rsipe.com as the real one:** a common style, but a longer address.
+- **Both serve the app:** no redirect, but two origins: an app installed from each has its own data and login.
+
+**Why:** the product plan wants one origin; an app installed from www would be a second app with its own storage. **Undo:** the redirect is a setting at Cloudflare.
+
+## 7. How do the web server settings get onto the server?
+
+**Decision:** the settings sit in one file that Roel installs by hand; the website in the hosting panel only holds one line that includes it. Roel agreed on 2026-12-07.
+
+**Alternatives**
+- **One file, installed by hand (chosen):** the settings file, service file and deploy script change rarely. A change is one install command and a reload. Roel installs the file again after each change in the repo; the panel can lose only one line.
+- Whole block pasted in the panel, as in another project: one place less, but every change is a paste in the screen. Not taken.
+- The deploy installs the fallback page every time: updates itself, but ties every release to a file that rarely changes. Not taken.
+
+**Why:** fewer risks on the server. **Undo:** paste the settings in the hosting panel and drop the include line.
+
+## 8. What does a visitor see when the app hangs or crashes?
+
+**Decision:** Cloudflare's own 502 page, not ours (Roel, 2026-12-07; alternatives from the note).
+
+**Alternatives**
+- **Cloudflare's own 502 page (chosen):** nothing to build.
+- **A small script that answers 503:** our own page, but it needs scripts switched on for rsipe.com, and Apache's documents do not say it replaces a 502.
+- **Cloudflare's custom error pages:** our page for a 502 too, but only on a paid plan.
+
+**Why:** Apache answers 503 only when the app refuses the connection. For a hang or a crash it answers 502, and Cloudflare's Free plan replaces an origin 502 with its own page. The installed app shows its "retrying" banner in every case. **Undo:** nothing was built.
+
+**Replaced by** [record 2 of Offline use](decisions-20261221-offline-use#2-how-does-not-connected-show) (2026-12-20), in part: the installed app shows a notice and a top-bar icon, no banner.
+
+## 9. Should app.rsipe.com also work, as a redirect?
+
+**Decision:** yes, only as a redirect to rsipe.com/app: two settings in Cloudflare, no code (Roel, 2026-12-07).
+
+**Alternatives**
+- **Include it in this batch (chosen):** a DNS record "app" and a redirect rule (301, path and query kept). The Free plan allows 10 redirect rules per zone and rsipe.com uses 1; the free certificate covers app.rsipe.com. About 3 minutes of clicking for Roel, no merge needed. The docs name it before the settings exist, so a merge before the clicks runs ahead of Cloudflare.
+- Keep it deferred: nothing changes now; the row stays open in the plan.
+
+**Why:** it was a deferred row that needs no code. **Undo:** remove the DNS record and the rule.
+
+## 10. Who may reach the server directly?
+
+**Decision:** Apache answers rsipe.com only to Cloudflare's addresses, whether the repo is private or public. Roel picked "option 3" on 2026-12-08. Alternatives from the notes; the option list was not kept.
+
+**Alternatives**
+- **Only Cloudflare's addresses (chosen).**
+- **Authenticated Origin Pulls for the zone:** on the Free plan, and it also stops other Cloudflare accounts, but needs a certificate at Cloudflare and in Apache.
+- **A firewall rule:** on port 443 it locks out whatever else is not behind Cloudflare; on port 80 it breaks Let's Encrypt.
+
+**Why:** on 2026-12-08 a direct call to the server IP got the app (HTTP 200). Anyone who finds the IP could do that, also with a private repo. A monthly check compares the allowed ranges with Cloudflare's lists (about 1 billed minute), because Cloudflare adds a range to its lists before it uses it. The server steps come after the merge. **Undo:** edit the Apache file by hand.
+
+## 11. What do the landing page and the down page look like, and in which language?
+
+**Decision:** after the first deploy: both pages are dark with light text, and `/` shows one language, picked from `Accept-Language`. The down page stays bilingual (Roel, 2026-12-07, from a note line; alternatives from Roel, 2026-12-18).
+
+**Alternatives**
+- **Dark, one language from the browser (chosen).**
+- **Dark, both languages:** no language detection, but every visitor reads twice the text.
+- **Light, both languages:** the page before, but longer text, and it does not match the dark app.
+
+**Why:** the pages match the dark app; the down page keeps both languages because it cannot pick one itself. **Undo:** easy: colours and files; the down page is installed by hand.
+
+**Replaced by** [record 8 of Install page](decisions-20261207-install-page#8-what-does-the-landing-page-show-besides-how-to-install-rsipe) and [record 12](#12-which-look-does-the-down-page-get) (2026-12-22), in part: both follow the device.
+
+## 12. Which look does the down page get?
+
+**Decision:** the look Calm, light or dark as the device asks (Roel, 2026-12-22, from the design question).
+
+**Alternatives**
+- **Calm, as the device (chosen):** the same as `/` and the shared recipe page, and no script.
+- **The look picked on this device:** a script reads the app's kept picks. The page then holds a copy of all 16 palettes, and its policy must allow the script.
+
+**Why:** a device that has the app opens the app from its cache instead, so a picked look would show only where RSipe shows Calm anyway. **Undo:** easy: the page and its policy, installed by hand.
+
+**Replaces** [record 11](#11-what-do-the-landing-page-and-the-down-page-look-like-and-in-which-language) and [record 3 of Light and dark theme](decisions-20261208-light-mode#3-which-pages-get-light-mode), in part.
+
+## 13. Does the down page get a "Try again" button?
+
+**Decision:** yes, "Opnieuw proberen / Try again" under the two sentences (Roel, 2026-12-22, from the design question).
+
+**Alternatives**
+- **With the button (chosen):** a link that opens the asked address again, without a script.
+- **Only the logo and the text:** the visitor reloads with the browser's own button.
+
+**Why:** a window without browser buttons has no reload. **Undo:** easy: one line in the page, installed by hand.
+
+## 14. How is the new Apache file proven while GitHub starts no jobs?
+
+**Decision:** merge first, and prove it at the install (Roel, 2026-12-22, from the design question). It holds for this change only.
+
+**Alternatives**
+- **At the install (chosen):** `apache2ctl configtest` runs in the install block, which puts the old file back when it fails. Then the live page and its headers are checked from outside. Tests on the PC check that the page and the settings match.
+- **Wait for GitHub:** the PR stays a draft until the Apache test has run there once, about 1 billed minute.
+
+**Why:** the merge changes nothing on the server. **Undo:** not needed.
+
+## 15. Where do open deploy points of another project go?
+
+**Decision:** on that project's own list of open findings (Roel, 2026-12-22, from the autopilot question).
+
+**Alternatives**
+- **Keep on its list (chosen, recommended):** they are picked up with that project's work.
+- A separate pull request now: fixed sooner, but a second repo in this pass.
+
+**Why:** the maintenance pass only changes RSipe. **Undo:** easy.
+
+## 16. How far is the app's service closed off?
+
+**Decision:** one more line in the service file: the app sees neither the database copies from before a migration nor the SSH files (Roel, 2026-12-22 and 2026-12-23, from the autopilot questions). The migration's service gets it too.
+
+**Alternatives**
+- **`InaccessiblePaths` (chosen):** one install by hand, with a restart of a few seconds.
+- Also `ProtectProc=invisible`, to hide other users' processes: first chosen, then dropped. With it, .NET 10 does not see that systemd runs the app, and it never starts (dotnet/runtime 125368).
+- Keep that line and report ready from the app's own code: a release without that code would not start.
+- Also a filter on system calls: it could stop .NET and needs a test first.
+- Leave the service as it is.
+
+**Why:** code that runs as the app should reach less, without a risk that the app stops. **Undo:** the old service file and a restart. .NET 11 fixes the cause, so `ProtectProc` can come then.
+
+## 17. Where is the limit of 1 MiB per request enforced?
+
+**Decision:** in Apache as well as in the app (Roel, 2026-12-23, from the autopilot question in roelstevens.dev; applied to RSipe by the bug list).
+
+**Alternatives**
+- **Apache too (chosen):** it refuses a request that announces more than 1 MiB with a 413. It needs one install by hand, and a body that announces no size is stopped by the app only.
+- Only the app's limit: no server step, but large uploads are sent in full and often end in a 502.
+
+**Why:** not asked. **Undo:** easy: remove the lines and reload Apache.
+
+## 18. How do Apache and the app talk to each other?
+
+**Decision:** through a socket file that only the two can use (Roel, 2026-12-23, from the bug list: the same fixes as in roelstevens.dev).
+
+**Alternatives**
+- **A socket file (chosen):** no other user on the server can take the address.
+- The system holds the port: visitors wait during a deploy, but it needs extra settings, or a crash loop frees the port.
+- Leave the port open.
+
+**Why:** a break-in on another site must not get the visitors. **Undo:** easy: the old files.
+
+## 19. How much of the processor may the app use?
+
+**Decision:** at most 2 of the server's 4 cores, no swap, 256 processes and threads (Roel, 2026-12-23, from the bug list).
+
+**Alternatives**
+- **2 cores (chosen):** the other sites always keep 2.
+- 1 core: the start can get slower.
+- Only a low priority: a flood still makes the server busy.
+
+**Why:** a flood must not slow the shop on the same server. **Undo:** easy: one line per limit.
+
+## 20. How much memory may the app use?
+
+**Decision:** 768 MB (Roel, 2026-12-23, from the autopilot question; the recommendation was 512 MB).
+
+**Alternatives**
+- **768 MB (chosen):** the same as OpenObserve: more room for growth, less protection for the other sites.
+- 512 MB, the same as roelstevens.dev: more than 3 times what the app used.
+- No limit: never stopped for its memory, but a leak or a flood can take the whole server's.
+
+**Why:** not asked. **Undo:** easy: one line.
+
+## 21. How large may a release be?
+
+**Decision:** 250 MiB, packed and unpacked (Roel, 2026-12-23, recommendation picked, from the autopilot question).
+
+**Alternatives**
+- **250 MiB (chosen):** about twice the 118 MiB of an unpacked release that day.
+- 150 MiB: tighter, but the packed release grew from 31 to 47 MiB in two days, so a deploy could soon be refused.
+- The 100 MiB of roelstevens.dev: it would refuse every release.
+
+**Why:** not asked. **Undo:** easy: one line and an install by hand.

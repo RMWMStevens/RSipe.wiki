@@ -1,0 +1,171 @@
+# Language
+
+Source: the features "Finish Dutch and English interface", "Settings page: language and theme", "Import page: short title, photo picker, info icon, language pill", "Wording fixes from the wording review", "Recipe translations" and "Bug list 2026-12-17" (records 11 to 15, on the language of a recipe), 2026-12-07 to 2026-12-22. Only Roel's decisions are here.
+
+## 1. Which language does the app pick?
+
+**Decision:** the same rule as the install page: the first Dutch or English entry in the browser's language list decides, and no match gives English (from Roel's brief, 2026-12-07; alternatives from Roel, 2026-12-18). A browser set to German first and Dutch second gets Dutch in both. Only people with another language first see a change.
+
+**Alternatives**
+- **The first Dutch or English entry (chosen):** the same as the install page.
+- **The browser's first language only:** the old rule. German first and Dutch second got English in the app, but Dutch on the install page.
+- **Ask on the first start:** always right, but one more screen before the app.
+
+**Why:** the install page and the app could give different languages for the same browser. **Undo:** cheap; a few lines of code. Someone can now pick a language that differs from the browser's: [record 5](#5-which-language-choices-does-the-page-offer).
+
+## 2. How is the language rule proven, and how much may the tests cost in CI?
+
+**Decision:** a small automatic test of the rule runs in the existing build job, with no new job and no extra installs (Roel, 2026-12-08: "be sure to keep the running time of the GitHub Actions pipeline down. Don't make it balloon, I'm on a free plan"). The pull request names the build job's time before and after.
+
+**Alternatives**
+- **Automatic test in CI (chosen):** 9 language cases run by a small Node test after the main tests, plus one run in Edge and Firefox. A later change to the rule fails CI. It is the first JavaScript test in CI.
+- Local run only: the Edge and Firefox run, once. No new CI step, but a later change to the rule is not caught.
+- Shared case list: as the Node test, and the install page's test reads the same list. That test moves its cases to a shared file.
+
+**Why:** a lasting test catches later changes. **Undo:** cheap.
+
+## 3. Which text files must have a Dutch version?
+
+**Decision:** every English text file under the source folder must have a Dutch partner with the same keys, and the other way round (Roel, 2026-12-08). A missing Dutch text then fails a test, instead of quietly showing English.
+
+**Alternatives**
+- **Every pair (chosen):** a later file, for example for login mails, is checked without a test change. About the same code.
+- Only the main texts: only the one main pair, as the note asked. A new text file needs its own line in the test.
+
+**Why:** it covers later files for free. **Undo:** cheap.
+
+## 4. Where does the way to the Settings page go, now that the theme button leaves the top bar?
+
+**Decision:** the account page only: a "Settings" card next to Food rules (Roel, 2026-12-13, from the autopilot question and the plan's bug rows of 8 and 10 Dec). The theme button leaves the top bar, and the top bar's left column stays empty.
+
+**Alternatives**
+- **Account page only (chosen):** a calmer top bar. Signed-out people can't change the language or the theme.
+- A gear button in the top bar's left spot (recommended): on every screen, also signed out, so someone on the sign-in screen can switch to Dutch.
+- Both: two ways to the same page.
+
+**Why:** Roel's pick: a calmer top bar. **Undo:** cheap; a link in the top bar can be added later.
+
+**Replaces** [record 2 of Light mode](decisions-20261208-light-mode#2-where-does-the-theme-choice-go).
+
+**Replaced by** [record 2 of App logo](decisions-20261214-app-logo#2-where-does-the-logo-sit-in-the-top-bar) (2026-12-14): the logo takes the left column.
+
+## 5. Which language choices does the page offer?
+
+**Decision:** "Same as device", "Nederlands" and "English", with "Same as device" (the rule of [record 1](#1-which-language-does-the-app-pick)) as the default (Roel, 2026-12-13, from the autopilot question). The two language names always show in their own language.
+
+**Alternatives**
+- **Same as device, Nederlands, English (chosen, recommended):** the same shape as the theme choice, and someone can go back to following the browser.
+- Only Nederlands and English, the first one checked from the browser: simpler, but the app stops following the browser once someone picks.
+
+**Why:** the same shape as the theme choice. **Undo:** cheap.
+
+**Replaced by** [record 8](#8-what-word-and-look-gets-the-settings-language-choice) (2026-12-21): the automatic choice is now called "Device" and the choices draw as one pill.
+
+## 6. Where is the language choice kept?
+
+**Decision:** per device, in the browser, like the theme (Roel, 2026-12-13, from the autopilot question).
+
+**Alternatives**
+- **Per device (chosen, recommended):** needs no server or database change. A second phone gets its own choice.
+- Per account: saved with the member on the server, so every device follows after sign-in. It needs a database column, an API call and a rule for signed-out screens.
+
+**Why:** the same as the theme ([record 1 of Light mode](decisions-20261208-light-mode#1-how-does-someone-pick-light-mode)), and no server change. **Undo:** a per-account choice can be added later, with a migration.
+
+## 7. What happens when a language change restarts the app while a recipe is not saved yet?
+
+**Decision:** the app always restarts at once, with no question first (Roel, 2026-12-13, from the autopilot question). A recipe that is open in the editor and not saved is lost. The page says "The app restarts when you change the language." above the choices.
+
+**Alternatives**
+- **Always restart at once (chosen):** the simplest. Someone who changes the language halfway through typing a recipe loses what they typed.
+- Ask first when a recipe is not saved (recommended): no loss, one more screen to build.
+- Switch without a restart: every page follows at once. Not the standard route for Blazor WebAssembly, and more code and tests.
+
+**Why:** the simplest, for a rare action. **Undo:** cheap; the question can be added in front of the restart later.
+
+## 8. What word and look gets the Settings language choice?
+
+**Decision:** one three-part pill like the editor's switch, Nederlands | Device | English, the automatic choice in the middle and named "Device" ("Apparaat"), and the "Now …" note under the pill only while Device is picked (Roel, 2026-12-20, from the autopilot question).
+
+**Alternatives**
+- **The pill with "Device" (chosen):** one look with the Import page and the editor; "Same as device" wraps the pill on a phone, "Device" fits (measured on the mockup).
+- The radio rows with "Same as device": the old look, and the long word wraps.
+
+**Why:** one look for every three-way choice. **Undo:** easy, client.
+
+**Replaces** [record 5](#5-which-language-choices-does-the-page-offer) for the word and the look; the three choices themselves stay.
+
+## 9. Which words does the app use when two mean the same?
+
+**Decision:** one word each (Roel, 2026-12-22, from a note line: the wording review's marks).
+
+**Alternatives**
+- **One word each (chosen, recommended):** Dutch "variant", "vermijden", "niet lust", "maker", "ingrediëntenlijst", "niet verplicht", "hoogstens", "opnieuw"; English "email", "invite" for RSipe and "invitation" for a group, "no longer exists".
+- Leave the texts as they are: no work, two words stay.
+
+**Why:** two words for one thing make a reader think they differ. **Undo:** easy, texts only.
+
+## 10. Which form do Dutch buttons have?
+
+**Decision:** the full verb at the end, as in "Lijst kopiëren" and "Groep verlaten" (Roel, 2026-12-22, from a note line: the wording review's marks).
+
+**Alternatives**
+- **The full verb at the end (chosen, recommended):** most short buttons have it already. "Wijzig", "Verwijder", "Voeg een variant toe" and the menu rows "Zet op…", "Zet bij…", "Haal uit…" stay.
+- Keep both forms: no work, buttons stay mixed.
+
+**Why:** one form for every button. **Undo:** easy, texts only.
+
+## 11. Who sets the language of a recipe?
+
+**Decision:** the member who writes it: a choice of Dutch or English on the import page and on page 1 of the editor (Roel, 2026-12-14, from a note line). Source: the feature "Recipe translations".
+
+**Alternatives**
+- **The member sets it (chosen):** a new recipe starts with what the import finds (the page's own word, else a guess from the text) or the app's language.
+- The translation service detects it and there is no field (the first design): no extra step, but a wrong guess has no fix.
+
+**Why:** the language decides where new ingredient names go and, later, what a recipe is translated into. **Undo:** medium: one column and two choices.
+
+## 12. In which language is a new ingredient name saved?
+
+**Decision:** in the language of the recipe (of a contributed variation: its own), not of the app it was typed in. A member-added name in the other slot moves when a recipe that uses it is saved (Roel, 2026-12-14, from a note line).
+
+**Alternatives**
+- **The recipe's language (chosen):** "pompoenpitten" in a Dutch recipe is a Dutch name, also when typed in the English app.
+- The app's language of the member (before): that name sits in the English slot and shows in the English list.
+
+**Why:** no Dutch names in the English list, and the reverse. **Undo:** a moved name stays moved; the rule is code.
+
+## 13. What does the recipe's language choice look like?
+
+**Decision:** a two-part switch with flags, Dutch | English, the picked half filled (Roel, 2026-12-17, from the autopilot question). Source: the feature "Bug list 2026-12-17".
+
+**Alternatives**
+- **A two-part switch with flags (chosen):** one line, and the picked half is filled and bold.
+- Two radio buttons on one line: one line too, but plainer.
+- The three lines of radio buttons with a hint (as built).
+
+**Why:** Roel's note: one line takes less space and looks more playful. **Undo:** easy, one component and its CSS (`LanguageChoice`, `.lang-switch`).
+
+## 14. Which pages get the language switch?
+
+**Decision:** page 1 of the editor and the contributed variation page, both without the hint. The import page keeps its radio buttons and hint (Roel, 2026-12-17, from the autopilot question).
+
+**Alternatives**
+- **The editor and the variation page (chosen):** the two places that ask Dutch or English.
+- Everywhere, with the import page as a three-part switch Automatic | Dutch | English.
+- Only the editor.
+
+**Why:** "Automatic" on the import page needs its hint, which the switch has no room for. **Undo:** easy.
+
+**Replaced by** [record 5 of Photo import](decisions-20261215-photo-import#5-which-language-choice-does-the-import-page-get) (2026-12-21): the Import page gets the three-part switch after all, with the hint behind the tab's (i).
+
+## 15. Where does the language sit on editor page 1, and does its hint stay?
+
+**Decision:** it is the first field, above Name, and the hint is gone (Roel, 2026-12-17, from a note line; alternatives from Roel, 2026-12-18).
+
+**Alternatives**
+- **First field, no hint (chosen):** the language is set first, and there is no hint line.
+- **Keep it under Description:** the old place, with the hint "The language you write it in. New ingredient names are saved in it."
+- **First field, keep the hint:** same place, and the hint still says what the language does, at the cost of an extra line.
+- **Detect it, no field:** guess the language from the text, with no field. Less to fill in, but a wrong guess saves ingredient names in the wrong language.
+
+**Why:** Roel's wish; his note gives no reason for the place. **Undo:** easy.

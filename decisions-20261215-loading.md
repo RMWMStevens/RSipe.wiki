@@ -1,0 +1,38 @@
+# Loading
+
+Source: the features "Loading states instead of Loading text", 2026-12-15, and "Speed review: fewer round trips and faster queries", 2026-12-22. Only Roel's decisions are here.
+
+## 1. What does a waiting page show?
+
+**Decision:** the known parts at once and grey shapes for the rest, the same on every page (Roel, 2026-12-15, from the autopilot question).
+
+**Alternatives**
+- **Known first plus shapes (chosen):** name, type, time and Edit from the list card at once, the small dish photo blurred in the photo's place, shapes with a slow light sweep for the rest.
+- Shapes only: the simplest, but the name waits too.
+- The stirring pan: fun, but it shows no content and the page jumps.
+- Fade in as parts arrive: keeps the empty page.
+
+**Why:** real content soonest, with no jump. In every option the session memory and a current offline copy show at once. **Undo:** cheap, the app only; the list's photo size fields stay harmless.
+
+**Replaces** [record 4 of Navigation and the recipe page top row](decisions-20261210-navigation#4-where-does-loading-show) and the "Loading… after 400 ms" place of [record 1 of Motion](decisions-20261213-motion#1-which-places-get-motion).
+
+## 2. What does the import page show while it reads a recipe?
+
+**Decision:** the start screen's stirring pan with "Reading the recipe…" under the button (Roel, 2026-12-15, from the autopilot question).
+
+**Alternatives**
+- **The stirring pan (chosen):** the wait lasts seconds and has no layout to mimic.
+- The shapes of editor page 1: shapes that stand for seconds say nothing.
+- Leave it: only the button's "Importing…".
+
+**Why:** a long wait with no layout to copy gets the friendly picture the app already has. **Undo:** cheap, the app only.
+
+## 3. Does the app keep the ingredient list in memory?
+
+**Decision:** yes (Roel, 2026-12-22, from a note line).
+
+**Alternatives**
+- **Keep it (chosen):** one round trip less on each of the eight screens that read it; a new ingredient must still show up, so a change drops the list and it is asked again after an hour.
+- Fetch it on every screen: always fresh, always a wait.
+
+**Why:** the speed review found the same list asked again on each screen. **Undo:** easy, the app only.
