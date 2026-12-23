@@ -1,4 +1,4 @@
-> This wiki is generated from `README.md` and `docs/` in the repository, on every push to `main`. Change the pages there; an edit made here is overwritten on the next run.
+> This wiki is generated from `README.md` and `docs/` in the repository, on each push to `main` that changes them. Change the pages there; an edit made here is overwritten on the next run.
 
 # RSipe
 

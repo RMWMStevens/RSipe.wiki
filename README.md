@@ -68,7 +68,7 @@ RSipe has a landing page at `/`, the recipe API and the app at `/app`. The app l
 | [Motion](features-motion) | Where the app moves, how it stays cheap, reduce motion | Motion R1 to R15 |
 | [Loading](features-loading) | Grey shapes while loading, what shows first, recipe memory | Loading R1 to R11 |
 | [Deployment](features-deployment), [only Cloudflare](features-only-cloudflare) | Checks before a merge, build and deploy on `main` | R7 to R10 |
-| [Wiki](features-wiki) | The GitHub wiki generated from `README.md` and `docs/`, following them on every push to `main` | the note's R1 to R7 |
+| [Wiki](features-wiki) | The GitHub wiki generated from `README.md` and `docs/`, on each push to `main` that changes them | the note's R1 to R7 |
 | [Download size](features-download-size) | The budget of `/app`'s first download, what the publish strips | R7 |
 | [Licence notices](features-licence-notices) | Third-party notices, source credits | R1 to R3 |
 | [Start-time check](features-start-time-check) | On demand: a PR's cached start against its base's | R6 |
