@@ -97,3 +97,4 @@ The old record keeps its text. A record that only builds on another has no mark.
 | [20261222-short-messages.md](decisions-20261222-short-messages) | The short message at the bottom of the window: its look, Undo after a removal |
 | [20261223-wiki-from-docs.md](decisions-20261223-wiki-from-docs) | The wiki generated from the docs, on each push to main that changes them |
 | [20261223-supermarket-offers.md](decisions-20261223-supermarket-offers) | Supermarket offers: the ranking, where they show, the name, the stores, the logos, the button, deals, which recipes and ingredients, the week plan's line, when the server fetches, where the fetch at startup runs |
+| [20261224-download-size.md](decisions-20261224-download-size) | What is cut from the first download, and its budget from 2026-12-24 on |

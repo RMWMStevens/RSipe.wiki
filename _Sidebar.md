@@ -67,6 +67,7 @@
   * [Short messages](decisions-20261222-short-messages)
   * [Supermarket offers](decisions-20261223-supermarket-offers)
   * [Wiki from the docs](decisions-20261223-wiki-from-docs)
+  * [Download size](decisions-20261224-download-size)
   * [Decision records](decisions-README)
 * features
   * [Accounts](features-accounts)
