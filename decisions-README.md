@@ -89,6 +89,7 @@ The old record keeps its text. A record that only builds on another has no mark.
 | [20261222-main-navigation.md](decisions-20261222-main-navigation) | Bottom or top bar |
 | [20261222-personal-notes.md](decisions-20261222-personal-notes) | Personal notes on recipes: who reads them, one note, where they show, offline, deletion |
 | [20261222-ratings.md](decisions-20261222-ratings) | Ratings: what a rating belongs to, the one number, where it shows, who sees the stars, own recipes |
+| [20261222-cooked-meals.md](decisions-20261222-cooked-meals) | Cooked meals: where the Cooked button goes, what a tap does, how long it is kept, the member's switch, how Suggested uses it, a marked meal's button, Apache's access log |
 | [20261222-public-repository.md](decisions-20261222-public-repository) | Why the repo is public, its licence, its history, the server details left out, what protects `main` |
 | [20261222-recipe-history.md](decisions-20261222-recipe-history) | Older versions of a recipe: when one is kept, how many, where History is, restoring |
 | [20261222-seasons.md](decisions-20261222-seasons) | Seasons on recipes |
