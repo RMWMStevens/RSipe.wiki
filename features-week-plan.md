@@ -4,6 +4,8 @@ A member plans meals over days for a group, or for themselves ("Only me"). A mea
 
 Decisions: [Week plan, freezer reminders and shopping days](decisions-20261215-week-plan).
 
+On a wide window the seven day cards stand in a grid ([Wide layout](features-wide-layout#the-other-pages)).
+
 ## What a member sees
 
 - **Add to week plan** is a row of the recipe page's [plus menu](features-recipe-page#the-plus-menu), under "Add to shopping list" (not on a draft). It opens the meal form in a [sheet](features-sheets), with the focus, with a mouse or keyboard, on the picked day. The form has the cooking day (a button for each of 14 days from today, today picked; "Another day" shows a date field, also shown for a day outside them), the days it covers (1 to 7), the people (the group's accepted members, 1 for "Only me"; 1 to 50) and, with more than one plan, the plan (the default group is picked). A recipe counted in people gets servings = people × days, one in pieces or tins has the servings stepper of the shopping list. A [short message](features-short-messages) says what was added, with "Open". **Once a day:** the same recipe on the same start day of the same plan is added once: a second add gets 409 ([calls](#pages-and-calls)) and the form says "Already planned for Thu 17 Dec.". The check reads, then adds: two adds at the same moment (two tabs, or two members of a group) can both go through ([record 12](decisions-20261215-week-plan#12-what-does-a-repeat-add-of-a-recipe-mean-for-the-week-plan)).
