@@ -4,6 +4,7 @@
 * [The .NET SDK](dotnet-sdk)
 * [Fast start](fast-start)
 * [Migrations](migrations)
+* [Settings](settings)
 * decisions
   * [Access and accounts](decisions-20261206-access-and-accounts)
   * [Delivery and CI](decisions-20261206-delivery-and-ci)
@@ -63,6 +64,7 @@
   * [Seasons on recipes](decisions-20261222-seasons)
   * [Sheets](decisions-20261222-sheets)
   * [Short messages](decisions-20261222-short-messages)
+  * [Supermarket offers](decisions-20261223-supermarket-offers)
   * [Wiki from the docs](decisions-20261223-wiki-from-docs)
   * [Decision records](decisions-README)
 * features
@@ -110,6 +112,7 @@
   * [Motion](features-motion)
   * [Navigation](features-navigation)
   * [Nutrition per recipe](features-nutrition)
+  * [Offers](features-offers)
   * [Offline drafts](features-offline-drafts)
   * [Offline recipes](features-offline-recipes)
   * [Only Cloudflare](features-only-cloudflare)
