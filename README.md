@@ -18,6 +18,7 @@ RSipe has a landing page at `/`, the recipe API and the app at `/app`. The app l
 | [Security headers](features-security-headers) | The headers on every response, the three content security policies | R11 |
 | [App start](features-app-start), [service worker](features-service-worker) | The static shell, service worker cache, start time, "About this version", start-times page | R3, R6 |
 | [Navigation](features-navigation), [main bar](features-main-navigation), [history](features-history-after-a-save) | Back button, title, "RSipe"; bottom or top bar; history | Navigation R1 to R7 |
+| [Back and quitting](features-back-and-quitting) | Where Back goes from each page, and the question before the installed app closes | Back and quitting R1 to R13 |
 | [Recipes](features-recipes), [recipe page](features-recipe-page) | The start screen and fast start, the daily limits per member; a recipe's page with plus and More menus | Recipes R1 to R19 |
 | [Recipe editor](features-recipe-editor), [coverage](features-ingredient-coverage) | The three-page editor, missing ingredients | Coverage check R1 to R10, missing ingredients R1 to R11 |
 | [Recipe data](features-recipe-data) | Who sees and changes what, the tables, dev sign-in, seed list | Recipes R1 to R19 |

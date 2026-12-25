@@ -72,6 +72,7 @@
   * [Wiki from the docs](decisions-20261223-wiki-from-docs)
   * [Download size](decisions-20261224-download-size)
   * [Style and spice tags on recipes](decisions-20261224-recipe-tags)
+  * [Back and quitting](decisions-20261225-back-and-quitting)
   * [Decision records](decisions-README)
 * features
   * [Accounts](features-accounts)
@@ -80,6 +81,7 @@
   * [App start](features-app-start)
   * [App updates](features-app-updates)
   * [At home](features-at-home)
+  * [Back and quitting](features-back-and-quitting)
   * [Backups](features-backups)
   * [Barcode scan](features-barcode-scan)
   * [Client error reports](features-client-errors)

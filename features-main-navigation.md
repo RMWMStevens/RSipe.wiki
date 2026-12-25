@@ -42,7 +42,7 @@ flowchart TD
 
 | Tab (Dutch) | Opens | Marked on |
 |---|---|---|
-| Recipes (Recepten) | the start screen, as "RSipe" does: it goes back when the start screen is the entry before ([History](features-history-after-a-save#history-entries)) | the start screen, Find, recipe pages and every page not named below |
+| Recipes (Recepten) | the start screen, as "RSipe" does, adding no history entry ([History](features-history-after-a-save#history-entries)) | the start screen, Find, recipe pages and every page not named below |
 | Week | the week plan | the week plan and [At home](features-at-home) |
 | New (Nieuw), named "New recipe" | the editor for a new recipe | Import, Scan and a scanned box |
 | Shopping (Boodschappen), with the number of recipes on the list | the shopping list | the shopping list |
