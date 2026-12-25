@@ -55,7 +55,7 @@ The old record keeps its text. A record that only builds on another has no mark.
 | [20261208-search-and-filters.md](decisions-20261208-search-and-filters) | Search box, filters, search on the device |
 | [20261208-step-timers.md](decisions-20261208-step-timers) | Step timers |
 | [20261209-variations.md](decisions-20261209-variations) | Variations, also those that members contribute |
-| [20261210-food-rules.md](decisions-20261210-food-rules) | Diet and allergen rules, warnings, icons |
+| [20261210-food-rules.md](decisions-20261210-food-rules) | Diet and allergen rules, the highest spice level, warnings, icons |
 | [20261210-navigation.md](decisions-20261210-navigation) | Back button, page title, top row, More menu, Back after a save or import |
 | [20261210-photos.md](decisions-20261210-photos) | Dish photo and box photo |
 | [20261210-shopping-list.md](decisions-20261210-shopping-list) | The shopping list, also the shared text grouped by store |

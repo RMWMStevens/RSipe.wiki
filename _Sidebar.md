@@ -104,6 +104,7 @@
   * [Group invitation notices](features-group-invitation-notices)
   * [Groups](features-groups)
   * [Health](features-health)
+  * [Highest spice level](features-highest-spice-level)
   * [History](features-history-after-a-save)
   * [Recipe import](features-import)
   * [Import jobs](features-import-jobs)
