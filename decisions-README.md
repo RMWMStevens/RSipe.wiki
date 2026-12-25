@@ -58,7 +58,7 @@ The old record keeps its text. A record that only builds on another has no mark.
 | [20261210-food-rules.md](decisions-20261210-food-rules) | Diet and allergen rules, warnings, icons |
 | [20261210-navigation.md](decisions-20261210-navigation) | Back button, page title, top row, More menu, Back after a save or import |
 | [20261210-photos.md](decisions-20261210-photos) | Dish photo and box photo |
-| [20261210-shopping-list.md](decisions-20261210-shopping-list) | The shopping list |
+| [20261210-shopping-list.md](decisions-20261210-shopping-list) | The shopping list, also the shared text grouped by store |
 | [20261211-batches.md](decisions-20261211-batches) | The Start button and batches |
 | [20261213-buttons-and-focus.md](decisions-20261213-buttons-and-focus) | The Delete bin and its question, no text links, the Close and "Keep it" buttons, no dots, buttons off during a call, focus |
 | [20261213-motion.md](decisions-20261213-motion) | Page transitions, closing, the stutter test |
@@ -97,5 +97,5 @@ The old record keeps its text. A record that only builds on another has no mark.
 | [20261222-short-messages.md](decisions-20261222-short-messages) | The short message at the bottom of the window: its look, Undo after a removal |
 | [20261223-at-home.md](decisions-20261223-at-home) | The At home list: what it replaces, how an amount is kept, whose list it is, planning, the freezer tick, ready items and notes |
 | [20261223-wiki-from-docs.md](decisions-20261223-wiki-from-docs) | The wiki generated from the docs, on each push to main that changes them |
-| [20261223-supermarket-offers.md](decisions-20261223-supermarket-offers) | Supermarket offers: the ranking, where they show, the name, the stores, the logos, the button, deals, which recipes and ingredients, the week plan's line, when the server fetches, where the fetch at startup runs |
+| [20261223-supermarket-offers.md](decisions-20261223-supermarket-offers) | Supermarket offers: the ranking, where they show, the name, the stores, the logos, the button, deals, which recipes and ingredients, the week plan's line, when the server fetches, where the fetch at startup runs, store names on the shopping list |
 | [20261224-download-size.md](decisions-20261224-download-size) | What is cut from the first download, and its budget from 2026-12-24 on |
