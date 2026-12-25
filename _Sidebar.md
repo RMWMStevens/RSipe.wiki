@@ -87,6 +87,7 @@
   * [Cooking mode details](features-cooking-mode-details)
   * [Cooking mode gestures](features-cooking-mode-gestures)
   * [Copy a recipe](features-copy-a-recipe)
+  * [Ready items and notes on a day](features-day-entries)
   * [Deployment](features-deployment)
   * [Diet and allergen icons](features-diet-and-allergen-icons)
   * [Download size](features-download-size)
