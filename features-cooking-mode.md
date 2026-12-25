@@ -60,7 +60,7 @@ All text is in both resource files. Real buttons, links and checkboxes. Targets 
 
 ## Translated recipes
 
-Cooking mode shows the recipe in the reader's language when a machine translation exists, and follows the choice made on the recipe page ("Show original"). The ingredients screen has the same note and button. See [Translations](features-translations).
+Cooking mode shows the recipe in the reader's language when a machine translation exists, and follows the choice made on the recipe page ("Show original"). The ingredients screen has the same note and button. The ingredient names, units and numbers [follow the text](features-translations#ingredient-lines). See [Translations](features-translations).
 
 ## Not here yet
 
