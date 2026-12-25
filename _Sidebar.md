@@ -103,6 +103,7 @@
   * [Food rules of a group](features-group-food-rules)
   * [Group invitation notices](features-group-invitation-notices)
   * [Groups](features-groups)
+  * [Guest rules](features-guest-rules)
   * [Health](features-health)
   * [Highest spice level](features-highest-spice-level)
   * [History](features-history-after-a-save)
