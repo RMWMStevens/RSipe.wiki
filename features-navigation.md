@@ -41,6 +41,8 @@ block-beta
 | Recipe page, opened from [At home](features-at-home) (`?from=at-home`) | At home | none, as the recipe page below |
 | The offers page | Recipes (the start screen) | the page's title |
 | Recipe page, opened from a card of the offers page (`?from=offers`) | the offers page | none, as the recipe page below |
+| [Statistics](features-statistics) | the offers page | the page's title |
+| Recipe page, opened from a row of the Statistics page (`?from=statistics`) | the Statistics page | none, as the recipe page below |
 | Recipe page | Recipes (the start screen) | none: the title stays under the photo; the row keeps the round "+" button (a published recipe), Edit (author only) and the round More button; "+" opens the rows that add something, such as Add to shopping list ([recipe page](features-recipe-page#the-plus-menu)), More opens Share, Print, Pin, History (for the author, with the switch on), Translation (for the author) and Delete recipe (for the admin) ([recipe page](features-recipe-page#the-more-menu)). It fits one line at 320 px, also in Dutch for the author of a recipe opened from Find ([record 15](decisions-20261210-navigation#15-where-do-add-to-shopping-list-and-add-to-week-plan-go-on-the-recipe-page), [record 17](decisions-20261210-navigation#17-what-do-the-back-buttons-say)) |
 | Cooking mode, while the recipe loads | the recipe page | none |
 
