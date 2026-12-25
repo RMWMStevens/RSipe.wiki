@@ -60,7 +60,7 @@ RSipe has a landing page at `/`, the recipe API and the app at `/app`. The app l
 | [Photos](features-photos), [on the server](features-photos-server) | Dish and box photos: editor, resize, upload, files, sweep, display | Dish photo R1 to R15 |
 | [Barcode scan](features-barcode-scan) | Scan a product: product page, shared cooking time and timer, box photo | Barcode scan R1 to R20 |
 | [Backups](features-backups) | Nightly off-server copy, alert, restore | Backups R1 to R9 |
-| [Search and filters](features-search), [matching and API](features-search-api), [on the device](features-search-on-device), [seasons](features-seasons) | Filters, matching, API parameters, device matches | Search R1 to R15, Seasons R1 to R14 |
+| [Search and filters](features-search), [matching and API](features-search-api), [on the device](features-search-on-device), [more filters](features-more-filters), [seasons](features-seasons) | Filters, matching, API parameters, device matches, the style and spice filters and typo tolerance | Search R1 to R15, Seasons R1 to R14 |
 | [Search speed](features-search-speed) | Timings, query plans | Search |
 | [Statistics](features-statistics) | What was saved with offers per month, meals cooked per week or month, the most cooked and best rated recipes | Cooking statistics R1 to R18 |
 | [Find recipes](features-find) | The Find page: recipes outside the groups, Cook filter and sort | My recipes and Find recipes R1 to R9 |

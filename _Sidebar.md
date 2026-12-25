@@ -70,6 +70,7 @@
   * [Supermarket offers](decisions-20261223-supermarket-offers)
   * [Wiki from the docs](decisions-20261223-wiki-from-docs)
   * [Download size](decisions-20261224-download-size)
+  * [Style and spice tags on recipes](decisions-20261224-recipe-tags)
   * [Decision records](decisions-README)
 * features
   * [Accounts](features-accounts)
@@ -116,6 +117,7 @@
   * [Login](features-login)
   * [Login mail](features-mail)
   * [Main navigation](features-main-navigation)
+  * [More filters](features-more-filters)
   * [Motion](features-motion)
   * [Navigation](features-navigation)
   * [Nutrition per recipe](features-nutrition)
