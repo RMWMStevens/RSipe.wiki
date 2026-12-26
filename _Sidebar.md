@@ -73,6 +73,7 @@
   * [Download size](decisions-20261224-download-size)
   * [Style and spice tags on recipes](decisions-20261224-recipe-tags)
   * [Back and quitting](decisions-20261225-back-and-quitting)
+  * [Short texts and the info button](decisions-20261225-short-texts-and-info-button)
   * [Decision records](decisions-README)
 * features
   * [Accounts](features-accounts)
@@ -112,6 +113,7 @@
   * [Recipe import](features-import)
   * [Import jobs](features-import-jobs)
   * [Recipe import: reading text](features-import-text)
+  * [Short texts and the info button](features-info-button)
   * [Ingredient coverage](features-ingredient-coverage)
   * [Install banner](features-install-banner)
   * [Join requests](features-join-requests)
